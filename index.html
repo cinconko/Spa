@@ -531,6 +531,66 @@
   .calc, .area{ color:var(--ink); }
   .fact{ background:rgba(255,255,255,.85); border-color:var(--line); }
   .fact span{ color:var(--mute); }
+  /* ---- Light-theme leftovers: rules that still assumed dark cards ---- */
+  :root{ --card:#ffffff; --ink-2:#ffffff; }
+  .b2b p{ color:#c9d3d8; }
+  .filters button{ color:var(--ink); }
+  .filters button:hover{ border-color:var(--ink); }
+  .filters button[aria-pressed="true"]{ background:var(--ink); color:var(--white); border-color:var(--ink); }
+  .copy{ color:var(--ink); min-height:40px; }
+  .copy:hover{ background:rgba(27,42,51,.06); }
+  .field input, .field select, .field textarea{ background:var(--white); color:var(--ink); }
+  .form .pill-white, .neglect-cta .pill{ background:var(--ink); color:var(--white); border-color:var(--ink); }
+  .form .pill-white .dot{ background:var(--white); color:var(--ink); }
+  .sw-out{ border:2px dashed var(--mute); }
+  .tile-cap i{ color:#d5dde1; }
+
+  /* ---- Nav as a translucent material, so it stays legible over the photo and over content ---- */
+  .nav, .nav.solid{ background:rgba(251,250,247,.72); -webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%); border-bottom:1px solid rgba(27,42,51,.06); }
+  @media (prefers-reduced-transparency: reduce){ .nav, .nav.solid{ background:var(--paper); -webkit-backdrop-filter:none; backdrop-filter:none; } }
+  /* Hero scrim: photo shows at the top, text sits on near-solid paper */
+  .hero::after{ background:linear-gradient(180deg, rgba(251,250,247,.2) 0%, rgba(251,250,247,.72) 22%, rgba(251,250,247,.9) 42%, rgba(251,250,247,.97) 100%); }
+
+  /* ---- Phone widths: nothing may be wider than the screen ---- */
+  html, body{ overflow-x:clip; }
+  .sec-head .big{ min-width:0; overflow-wrap:anywhere; }
+  @media (max-width:420px){
+    .big{ font-size:clamp(2rem,10.4vw,6rem); }
+    .big .i1{ padding-left:.45em; } .big .i2{ padding-left:.9em; }
+    .sec-no{ font-size:1.6rem; }
+  }
+
+  /* ---- Map: readable labels and bigger dots on phones ---- */
+  @media (max-width:600px){
+    .m-town text, .m-base text{ font-size:26px; stroke-width:7px; }
+    .m-dist text{ font-size:24px; }
+    .m-town circle{ r:8px; }
+    .m-base .core{ r:10px; }
+    .m-town.minor:not(.sel) text{ display:none; }
+  }
+
+  /* ---- Filter teaser: sheet on phones, collapses to a pill instead of covering content ---- */
+  .promo{ touch-action:pan-x; }
+  .promo.dragging{ transition:none; }
+  .promo.away{ transform:translateY(calc(100% + 24px)); opacity:0; pointer-events:none; }
+  .promo-pill{ position:fixed; right:16px; bottom:16px; z-index:69; display:inline-flex; align-items:center; gap:10px; min-height:48px; padding:0 18px 0 8px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.86); -webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%); color:var(--ink); font:700 .8rem var(--font); letter-spacing:.06em; text-transform:uppercase; box-shadow:0 8px 24px rgba(27,42,51,.18); cursor:pointer; transform:scale(.6); opacity:0; pointer-events:none; transform-origin:100% 100%; transition:transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s; }
+  .promo-pill img{ width:32px; height:32px; border-radius:50%; object-fit:cover; }
+  .promo-pill.on{ transform:none; opacity:1; pointer-events:auto; }
+  .promo-pill:active{ transform:scale(.96); transition-duration:.1s; }
+  .promo .pill:active, .pill:active{ transform:scale(.97); }
+  @media (max-width:600px){
+    .promo{ right:8px; left:8px; bottom:8px; width:auto; display:grid; grid-template-columns:96px minmax(0,1fr); align-items:stretch; padding-bottom:env(safe-area-inset-bottom); }
+    .promo::before{ content:""; position:absolute; top:6px; left:50%; width:36px; height:4px; margin-left:-18px; border-radius:2px; background:rgba(27,42,51,.2); }
+    .promo img{ aspect-ratio:auto; height:100%; min-height:132px; }
+    .promo-b{ padding:16px 44px 14px 14px; }
+    .promo-b b{ font-size:1rem; margin-bottom:4px; }
+    .promo-b p{ font-size:.85rem; margin-bottom:10px; line-height:1.4; }
+    .promo .pill{ min-height:40px; padding:0 6px 0 14px; font-size:.72rem; gap:8px; }
+    .promo-pill{ right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .promo, .promo-pill{ transition:opacity .2s ease; transform:none !important; }
+  }
   .map-legend-rig{ font-size:.9rem; color:var(--mute); }
   .area-note{ margin-top:12px; color:var(--mute); font-size:.9rem; }
 </style>
@@ -890,6 +950,7 @@
     <a class="pill pill-black" href="filtr.html">Více info / Objednat si<span class="dot" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11L11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   </div>
 </aside>
+<button class="promo-pill" id="promoPill" type="button" aria-label="Zobrazit nabídku filtru"><img src="img/t-IMG_6864.jpg" alt="" width="32" height="32">Náš filtr</button>
 </main>
 
 <footer>
@@ -1172,11 +1233,11 @@
   var towns = [
     ['Praha','Praha',50.0755,14.4378,'r'], ['Kladno','Kladno',50.147,14.103,'l'], ['Mělník','Mělník',50.350,14.474,'r'],
     ['Kolín','Kolín',50.028,15.200,'l'], ['Benešov','Benešov',49.782,14.687,'r'], ['Příbram','Příbram',49.690,14.010,'l'],
-    ['Plzeň','Plzeň',49.747,13.378,'l'], ['Karlovy Vary','Karlovy Vary',50.231,12.871,'l'], ['Ústí nad Labem','Ústí n. L.',50.661,14.031,'r'],
+    ['Plzeň','Plzeň',49.747,13.378,'l'], ['Karlovy Vary','Karlovy Vary',50.231,12.871,'r'], ['Ústí nad Labem','Ústí n. L.',50.661,14.031,'r'],
     ['Liberec','Liberec',50.766,15.054,'r'], ['Hradec Králové','Hradec Král.',50.209,15.832,'r'], ['Pardubice','Pardubice',50.040,15.776,'l'],
     ['České Budějovice','Č. Budějovice',48.975,14.474,'r'], ['Jihlava','Jihlava',49.396,15.591,'r'], ['Brno','Brno',49.195,16.607,'r'],
-    ['Olomouc','Olomouc',49.594,17.251,'r'], ['Ostrava','Ostrava',49.834,18.282,'r'], ['Zlín','Zlín',49.226,17.667,'r'],
-    ['Opava','Opava',49.938,17.902,'r'], ['Znojmo','Znojmo',48.856,16.049,'l'], ['Tábor','Tábor',49.414,14.677,'r'],
+    ['Olomouc','Olomouc',49.594,17.251,'r'], ['Ostrava','Ostrava',49.834,18.282,'l'], ['Zlín','Zlín',49.226,17.667,'r'],
+    ['Opava','Opava',49.938,17.902,'r'], ['Znojmo','Znojmo',48.856,16.049,'r'], ['Tábor','Tábor',49.414,14.677,'r'],
     ['Chomutov','Chomutov',50.460,13.418,'l'], ['Litomyšl','Litomyšl',49.870,16.311,'r'], ['Prostějov','Prostějov',49.472,17.112,'r']
   ];
   var rivers = [
@@ -1184,6 +1245,8 @@
     ['Labe',[[50.77,15.00],[50.66,14.20],[50.49,14.09],[50.40,14.40],[50.345,14.465],[50.23,14.58],[50.19,14.66],[50.14,15.12],[50.03,15.20]], 1],
     ['Morava',[[49.20,17.66],[49.59,17.25],[49.85,17.10],[50.16,17.10]], 1]
   ];
+  // Smaller towns lose their label on phones (dot stays tappable) so the big cities stay readable.
+  var MINOR = ['Kladno','Mělník','Kolín','Benešov','Příbram','Chomutov','Litomyšl','Prostějov','Opava','Tábor','Znojmo','Pardubice'];
   var mapSvg = document.getElementById('mapSvg'), NS = 'http://www.w3.org/2000/svg';
   function el(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for(var k in attrs){ e.setAttribute(k, attrs[k]); } (parent || mapSvg).appendChild(e); return e; }
   function pathOf(pts, close){ return pts.map(function(p, i){ var q = proj(p[0], p[1]); return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' ') + (close ? ' Z' : ''); }
@@ -1193,7 +1256,7 @@
   el('circle', { cx:b[0], cy:b[1], r:RING_KM*kmPx, 'class':'m-inner' });
   var lineEl = el('path', { 'class':'m-line', d:'' });
   var townEls = towns.map(function(tw){
-    var p = proj(tw[2], tw[3]), g = el('g', { 'class':'m-town', tabindex:'0', role:'button', 'aria-label':tw[0] });
+    var p = proj(tw[2], tw[3]), g = el('g', { 'class':'m-town' + (MINOR.indexOf(tw[0]) > -1 ? ' minor' : ''), tabindex:'0', role:'button', 'aria-label':tw[0] });
     el('circle', { cx:p[0], cy:p[1], r:4.5 }, g);
     var tx = el('text', { x:p[0] + (tw[4] === 'l' ? -8 : 8), y:p[1] + 4, 'text-anchor':tw[4] === 'l' ? 'end' : 'start' }, g); tx.textContent = tw[1];
     g.addEventListener('click', function(e){ e.stopPropagation(); selectPlace(tw[0], tw[2], tw[3], g); });
@@ -1215,9 +1278,11 @@
     var p = proj(lat, lon);
     pinG.style.display = g ? 'none' : ''; pinC.setAttribute('cx', p[0]); pinC.setAttribute('cy', p[1]);
     lineEl.setAttribute('d', 'M' + b[0] + ' ' + b[1] + ' L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1));
-    var mx = (b[0] + p[0])/2, my = (b[1] + p[1])/2, label = 'cca ' + (road*2) + ' km tam a zpět', w = label.length*7.2 + 24;
-    distR.setAttribute('x', mx - w/2); distR.setAttribute('y', my - 14); distR.setAttribute('width', w);
-    distT.setAttribute('x', mx); distT.setAttribute('y', my + 5); distT.textContent = label;
+    var mx = (b[0] + p[0])/2, my = (b[1] + p[1])/2, label = 'cca ' + (road*2) + ' km tam a zpět';
+    distT.setAttribute('x', mx); distT.textContent = label;
+    var tb = distT.getBBox(), w = tb.width + 24, h = tb.height + 10;
+    distR.setAttribute('x', mx - w/2); distR.setAttribute('y', my - h/2); distR.setAttribute('width', w); distR.setAttribute('height', h);
+    distT.setAttribute('y', my + tb.height*0.32);
     distG.style.display = road < 4 ? 'none' : '';
     refreshArea();
   }
@@ -1235,7 +1300,7 @@
   }
   mapSvg.addEventListener('click', function(e){
     var pt = mapSvg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
-    var sp = pt.matrixTransform(mapSvg.getScreenCTM().inverse()), ll = unproj(sp.x, sp.y), near = null, best = 12;
+    var sp = pt.matrixTransform(mapSvg.getScreenCTM().inverse()), ll = unproj(sp.x, sp.y), near = null, best = window.matchMedia('(pointer: coarse)').matches ? 30 : 12;
     towns.forEach(function(t, i){ var d = haversine([t[2], t[3]], ll); if(d < best){ best = d; near = i; } });
     if(near !== null){ var t = towns[near]; selectPlace(t[0], t[2], t[3], townEls[near]); }
     else { selectPlace('Vybrané místo', ll[0], ll[1], null); }
@@ -1254,12 +1319,49 @@
   });
   selectPlace('Praha', 50.0755, 14.4378, townEls[0]);
 
-  // ---------- Filter teaser: appears after the first scroll, can be closed for the visit ----------
-  var promo = document.getElementById('promo'), promoX = document.getElementById('promoX'), promoGone = false;
+  // ---------- Filter teaser ----------
+  // Appears once the hero is scrolled past. Closing (×, or a downward swipe on phones) collapses it to a
+  // small pill in the same corner; the pill reopens it. Hidden while the contact form is on screen.
+  var promo = document.getElementById('promo'), promoX = document.getElementById('promoX'), pill = document.getElementById('promoPill');
+  var collapsed = false, overForm = false;
   promo.hidden = false;
-  promoX.addEventListener('click', function(){ promoGone = true; promo.classList.remove('on'); });
-  function promoState(){ promo.classList.toggle('on', !promoGone && window.scrollY > window.innerHeight * 0.7); }
-  window.addEventListener('scroll', promoState, { passive:true }); promoState();
+  function promoState(){
+    var past = window.scrollY > window.innerHeight * 0.7, show = past && !overForm;
+    promo.classList.toggle('on', show && !collapsed);
+    promo.classList.toggle('away', collapsed || !show);
+    pill.classList.toggle('on', show && collapsed);
+    promo.setAttribute('aria-hidden', String(!(show && !collapsed)));
+    promo.inert = !(show && !collapsed);
+  }
+  function collapse(){ collapsed = true; promo.style.transform = ''; promoState(); }
+  promoX.addEventListener('click', collapse);
+  pill.addEventListener('click', function(){ collapsed = false; promoState(); });
+  window.addEventListener('scroll', promoState, { passive:true });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ overForm = es[0].isIntersecting; promoState(); }, { threshold:0.15 }).observe(document.getElementById('kontakt'));
+  }
+  promoState();
+  // Swipe down to dismiss: tracks the finger 1:1, resists upward drags, and decides by distance or flick speed.
+  var drag = null;
+  promo.addEventListener('pointerdown', function(e){
+    if(e.pointerType === 'mouse' || e.target.closest('a,button')) return;
+    drag = { y:e.clientY, t:e.timeStamp, lastY:e.clientY, lastT:e.timeStamp, v:0 };
+    promo.setPointerCapture(e.pointerId); promo.classList.add('dragging');
+  });
+  promo.addEventListener('pointermove', function(e){
+    if(!drag) return;
+    var dy = e.clientY - drag.y, dt = Math.max(1, e.timeStamp - drag.lastT);
+    drag.v = (e.clientY - drag.lastY) / dt; drag.lastY = e.clientY; drag.lastT = e.timeStamp;
+    var off = dy > 0 ? dy : -(Math.abs(dy) * 60) / (60 + Math.abs(dy)); // rubber-band upward
+    promo.style.transform = 'translateY(' + off.toFixed(1) + 'px)';
+  });
+  function endDrag(){
+    if(!drag) return;
+    var dy = drag.lastY - drag.y, fling = drag.v > 0.5;
+    promo.classList.remove('dragging'); drag = null;
+    if(dy > 60 || fling){ collapse(); } else { promo.style.transform = ''; }
+  }
+  promo.addEventListener('pointerup', endDrag); promo.addEventListener('pointercancel', endDrag);
 
   // ---------- Gallery ----------
   var works = [
