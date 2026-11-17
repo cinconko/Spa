@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d0d0d">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Servis, opravy, zazimování a stavby vestavěných vířivek a bazénů v Praze a Středočeském kraji.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0d0d'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%237fd6f2'/%3E%3C/svg%3E">
 <title>Spa aqua relax – servis vířivek a bazénů</title>
@@ -235,7 +235,7 @@
   .rig-room{ fill:#f7f4f0; stroke:#cfcac4; stroke-width:2; stroke-dasharray:7 7; }
   .rig-room-t{ font:600 17px var(--body); fill:var(--ink-soft); }
   .rig-box{ fill:#fff; stroke:#bdb8b2; stroke-width:2; }
-  .rig-screen{ fill:#f3f0ec; stroke:#bdb8b2; stroke-width:2; }
+  .rig-screen{ fill:#ffffff; stroke:#bdb8b2; stroke-width:2; }
   .rig-pipe{ fill:none; stroke:#ddd8d2; stroke-width:10; stroke-linecap:round; stroke-linejoin:round; transition:stroke .35s; }
   .rig-flow{ fill:none; stroke:#fff; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:4 14; opacity:0; transition:opacity .4s; }
   .rig-svg.flow .rig-flow{ opacity:1; animation:rigFlow .9s linear infinite; }
@@ -456,7 +456,7 @@
     .bw, .seg-thumb{ transition:none; }
   }
   /* ---- Light version (client brief): paper and soft aqua, no dark mode ---- */
-  :root{ --ink:#1b2a33; --paper:#fbfaf7; --paper-2:#eef4f6; --mute:#5d6b72; --mute-d:#5d6b72; --line:rgba(27,42,51,0.14); --line-d:rgba(27,42,51,0.14); --aqua:#4fb8d9; --aqua-d:#2a8fb0; color-scheme:light; }
+  :root{ --ink:#1b2a33; --paper:#ffffff; --paper-2:#f0f6f8; --sand:#d9eff6; --land:#e3f0f5; --land-line:#8fb3c0; --mute:#5d6b72; --mute-d:#5d6b72; --line:rgba(27,42,51,0.14); --line-d:rgba(27,42,51,0.14); --aqua:#4fb8d9; --aqua-d:#2a8fb0; color-scheme:light; }
   body{ background:var(--paper); color:var(--ink); }
   .light{ background:var(--paper); color:var(--ink); }
   .dark{ background:var(--paper-2); color:var(--ink); }
@@ -464,11 +464,11 @@
   .sec.light::before{ background:var(--paper-2); }
   .sec.dark::before{ background:var(--paper); }
   .hero{ background:var(--paper); color:var(--ink); }
-  .hero::after{ background:linear-gradient(180deg, rgba(251,250,247,.15) 0%, rgba(251,250,247,.55) 45%, rgba(251,250,247,.96) 100%); }
+  .hero::after{ background:linear-gradient(180deg, rgba(255,255,255,.15) 0%, rgba(255,255,255,.55) 45%, rgba(255,255,255,.96) 100%); }
   .hero-txt{ color:var(--ink); }
   .hero-txt b, .wordmark{ color:var(--ink); }
   .nav{ color:var(--ink); }
-  .nav.solid{ background:rgba(251,250,247,.9); }
+  .nav.solid{ background:rgba(255,255,255,.9); }
   .logo i{ background:radial-gradient(circle at 35% 30%, #ffffff, var(--aqua) 60%, var(--aqua-d)); }
   .nav .pill-white{ background:var(--ink); color:var(--white); }
   footer{ background:var(--paper-2); color:var(--mute); border-top:1px solid var(--line); }
@@ -506,6 +506,8 @@
   @media (max-width:820px){ .fx-grid{ grid-template-columns:1fr; } }
   /* Map on light paper */
   .map{ background:var(--white); border-color:var(--line); }
+  .m-cz{ fill:var(--land); stroke:var(--land-line); stroke-width:1.6; stroke-linejoin:round; }
+  .m-river{ stroke:#a9d4e3; stroke-width:2.2; }
   .m-cz{ fill:#e4eef2; stroke:#9fb6bf; stroke-width:1.5; }
   .m-river{ stroke:#bcd9e4; stroke-width:3; }
   .m-inner{ fill:rgba(79,184,217,.16); stroke:var(--aqua-d); stroke-width:2; }
@@ -546,10 +548,10 @@
   .tile-cap i{ color:#d5dde1; }
 
   /* ---- Nav as a translucent material, so it stays legible over the photo and over content ---- */
-  .nav, .nav.solid{ background:rgba(251,250,247,.72); -webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%); border-bottom:1px solid rgba(27,42,51,.06); }
+  .nav, .nav.solid{ background:rgba(255,255,255,.72); -webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%); border-bottom:1px solid rgba(27,42,51,.06); }
   @media (prefers-reduced-transparency: reduce){ .nav, .nav.solid{ background:var(--paper); -webkit-backdrop-filter:none; backdrop-filter:none; } }
   /* Hero scrim: photo shows at the top, text sits on near-solid paper */
-  .hero::after{ background:linear-gradient(180deg, rgba(251,250,247,.2) 0%, rgba(251,250,247,.72) 22%, rgba(251,250,247,.9) 42%, rgba(251,250,247,.97) 100%); }
+  .hero::after{ background:linear-gradient(180deg, rgba(255,255,255,.2) 0%, rgba(255,255,255,.72) 22%, rgba(255,255,255,.9) 42%, rgba(255,255,255,.97) 100%); }
 
   /* ---- Phone widths: nothing may be wider than the screen ---- */
   html, body{ overflow-x:clip; }
@@ -1003,6 +1005,7 @@
     c.width = Math.max(1, Math.round(r.width * s)); c.height = Math.max(1, Math.round(r.height * s));
     var x = c.getContext('2d'); x.setTransform(s,0,0,s,0,0); return x;
   }
+  var PAPER = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim() || '#ffffff';
   var sCanvas = document.getElementById('seasonCanvas'), sCtx = fit(sCanvas), crystals = [], sVis = false, sDirty = true, sDrawn = 0;
   var frost = 0, frostV = 0, frostTarget = 0;
   function seedCrystals(){
@@ -1023,7 +1026,7 @@
   // Paper background. Autumn: black frost spikes grow in from the edges. Spring: they retreat and faint swell lines drift.
   function drawSeason(t){
     var w = sCanvas.clientWidth, h = sCanvas.clientHeight, open = 1 - frost;
-    sCtx.fillStyle = '#f3f0ec'; sCtx.fillRect(0, 0, w, h);
+    sCtx.fillStyle = PAPER; sCtx.fillRect(0, 0, w, h);
     if(open > 0.02){
       sCtx.strokeStyle = 'rgba(13,13,13,' + (0.11*open).toFixed(3) + ')'; sCtx.lineWidth = 1.2;
       for(var l=0;l<9;l++){
@@ -1054,7 +1057,7 @@
   // Keep the spikes off the content: repaint paper behind every text block, the tabs, the button and the card.
   function clearUnderText(){
     var cb = sCanvas.getBoundingClientRect();
-    sCtx.fillStyle = '#f3f0ec';
+    sCtx.fillStyle = PAPER;
     document.querySelectorAll('#sezona .sec-head h2, #sezona .sec-no, #sezona .season-l > *, #sezona .rig-card').forEach(function(e){
       var r = e.getBoundingClientRect(), x = r.left - cb.left - 14, y = r.top - cb.top - 10, w = r.width + 28, h = r.height + 20, rad = 18;
       sCtx.beginPath(); sCtx.moveTo(x + rad, y); sCtx.arcTo(x + w, y, x + w, y + h, rad); sCtx.arcTo(x + w, y + h, x, y + h, rad); sCtx.arcTo(x, y + h, x, y, rad); sCtx.arcTo(x, y, x + w, y, rad); sCtx.closePath(); sCtx.fill();
@@ -1229,21 +1232,22 @@
     return 2*R*Math.asin(Math.sqrt(h));
   }
   var BASE = [50.160, 14.316];
-  var CZ = [[50.52,12.09],[50.30,12.12],[50.12,12.22],[50.00,12.45],[49.80,12.60],[49.55,12.73],[49.40,12.98],[49.10,13.25],[48.95,13.60],[48.78,14.05],[48.60,14.35],[48.65,14.90],[48.83,15.25],[48.90,15.65],[48.85,16.20],[48.80,16.60],[48.62,16.95],[48.78,17.15],[48.95,17.55],[49.25,17.90],[49.60,18.10],[49.85,18.40],[49.95,18.85],[50.25,18.55],[50.42,17.95],[50.60,17.25],[50.85,16.70],[50.95,16.10],[50.80,15.55],[50.95,15.10],[51.02,14.80],[51.05,14.45],[50.90,14.25],[50.80,13.95],[50.50,13.45],[50.35,13.05],[50.30,12.75],[50.45,12.45]];
+  var CZ = [[50.20,12.09],[50.32,12.10],[50.40,12.20],[50.32,12.33],[50.40,12.47],[50.44,12.75],[50.43,12.95],[50.50,13.05],[50.52,13.25],[50.60,13.37],[50.65,13.55],[50.72,13.65],[50.73,13.85],[50.80,14.05],[50.87,14.23],[50.90,14.38],[51.055,14.32],[51.02,14.50],[50.93,14.62],[50.87,14.82],[51.02,14.98],[50.98,15.18],[50.87,15.25],[50.77,15.43],[50.74,15.74],[50.67,15.95],[50.62,16.10],[50.66,16.33],[50.58,16.43],[50.42,16.20],[50.26,16.42],[50.10,16.70],[50.21,16.85],[50.42,16.98],[50.37,17.20],[50.27,17.40],[50.33,17.72],[50.18,17.70],[50.08,17.85],[50.00,18.05],[49.93,18.30],[49.90,18.57],[49.75,18.62],[49.55,18.85],[49.43,18.55],[49.40,18.35],[49.27,18.15],[49.05,17.90],[48.90,17.70],[48.85,17.30],[48.62,16.94],[48.73,16.78],[48.78,16.55],[48.73,16.40],[48.80,16.05],[48.85,15.80],[48.97,15.55],[49.00,15.30],[48.97,15.05],[48.77,14.97],[48.67,14.70],[48.58,14.40],[48.62,14.25],[48.77,13.84],[48.90,13.65],[49.03,13.45],[49.14,13.23],[49.30,13.00],[49.37,12.85],[49.52,12.65],[49.67,12.52],[49.80,12.47],[49.97,12.50],[50.07,12.30],[50.15,12.20]];
   var towns = [
     ['Praha','Praha',50.0755,14.4378,'r'], ['Kladno','Kladno',50.147,14.103,'l'], ['Mělník','Mělník',50.350,14.474,'r'],
     ['Kolín','Kolín',50.028,15.200,'l'], ['Benešov','Benešov',49.782,14.687,'r'], ['Příbram','Příbram',49.690,14.010,'l'],
     ['Plzeň','Plzeň',49.747,13.378,'l'], ['Karlovy Vary','Karlovy Vary',50.231,12.871,'r'], ['Ústí nad Labem','Ústí n. L.',50.661,14.031,'r'],
-    ['Liberec','Liberec',50.766,15.054,'r'], ['Hradec Králové','Hradec Král.',50.209,15.832,'r'], ['Pardubice','Pardubice',50.040,15.776,'l'],
+    ['Liberec','Liberec',50.766,15.054,'r'], ['Hradec Králové','Hradec Král.',50.209,15.832,'r'], ['Pardubice','Pardubice',50.040,15.776,'r'],
     ['České Budějovice','Č. Budějovice',48.975,14.474,'r'], ['Jihlava','Jihlava',49.396,15.591,'r'], ['Brno','Brno',49.195,16.607,'r'],
     ['Olomouc','Olomouc',49.594,17.251,'r'], ['Ostrava','Ostrava',49.834,18.282,'l'], ['Zlín','Zlín',49.226,17.667,'r'],
     ['Opava','Opava',49.938,17.902,'r'], ['Znojmo','Znojmo',48.856,16.049,'r'], ['Tábor','Tábor',49.414,14.677,'r'],
     ['Chomutov','Chomutov',50.460,13.418,'l'], ['Litomyšl','Litomyšl',49.870,16.311,'r'], ['Prostějov','Prostějov',49.472,17.112,'r']
   ];
   var rivers = [
-    ['Vltava',[[49.80,14.39],[49.85,14.405],[49.89,14.40],[49.97,14.39],[50.03,14.41],[50.08,14.41],[50.12,14.43],[50.16,14.40],[50.18,14.36],[50.24,14.31],[50.27,14.33],[50.31,14.40],[50.345,14.465]], 1],
-    ['Labe',[[50.77,15.00],[50.66,14.20],[50.49,14.09],[50.40,14.40],[50.345,14.465],[50.23,14.58],[50.19,14.66],[50.14,15.12],[50.03,15.20]], 1],
-    ['Morava',[[49.20,17.66],[49.59,17.25],[49.85,17.10],[50.16,17.10]], 1]
+    ['Vltava',[[48.78,13.93],[48.72,14.12],[48.81,14.32],[48.97,14.47],[49.22,14.42],[49.45,14.27],[49.62,14.30],[49.82,14.43],[50.00,14.40],[50.08,14.41],[50.16,14.40],[50.24,14.31],[50.35,14.47]], 1],
+    ['Labe',[[50.77,15.54],[50.63,15.61],[50.43,15.81],[50.36,15.92],[50.21,15.83],[50.04,15.78],[50.04,15.56],[50.03,15.20],[50.14,15.12],[50.19,15.04],[50.19,14.66],[50.35,14.47],[50.42,14.26],[50.53,14.13],[50.66,14.04],[50.78,14.21],[50.87,14.23]], 1],
+    ['Morava',[[50.20,16.85],[49.97,16.97],[49.59,17.25],[49.30,17.39],[49.07,17.46],[48.85,17.13],[48.62,16.94]], 1],
+    ['Dyje',[[48.86,16.05],[48.89,16.60],[48.76,16.88],[48.62,16.94]], 1]
   ];
   // Smaller towns lose their label on phones (dot stays tappable) so the big cities stay readable.
   var MINOR = ['Kladno','Mělník','Kolín','Benešov','Příbram','Chomutov','Litomyšl','Prostějov','Opava','Tábor','Znojmo','Pardubice'];
