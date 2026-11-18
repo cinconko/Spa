@@ -499,13 +499,27 @@
   .spec dd{ text-align:left; }
   @media (max-width:960px){ .price > .stats, .price > :not(.stats){ grid-column:1; grid-row:auto; } }
   /* Calm, colourful "what happens" section */
-  .neglect{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:clamp(28px,4vw,48px); }
-  .neglect article{ background:var(--white); border:1px solid var(--line); border-radius:var(--r); padding:24px; }
-  .neglect h3{ font-size:1.15rem; margin:0 0 8px; }
-  .neglect p{ margin:0; color:var(--mute); }
-  .neglect .wk{ display:inline-block; font-weight:800; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--aqua-d); margin-bottom:10px; }
+  /* Timeline: neglect gets worse left to right, ending in the expensive breakdown */
+  .neglect{ position:relative; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:0 clamp(12px,1.6vw,24px); margin-top:clamp(36px,5vw,64px); }
+  .neglect::before{ content:""; position:absolute; left:0; right:0; top:7px; height:2px; background:linear-gradient(90deg,var(--aqua),var(--ink)); border-radius:2px; }
+  .neglect article{ position:relative; background:none; border:0; padding:34px 0 0; }
+  .neglect article::before{ content:""; position:absolute; left:0; top:0; width:16px; height:16px; border-radius:50%; background:var(--aqua); box-shadow:0 0 0 5px var(--paper); }
+  .neglect article:last-child::before{ background:var(--ink); }
+  .neglect .wk{ display:block; font-weight:800; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--aqua-d); margin-bottom:8px; }
+  .neglect h3{ font-size:1.1rem; line-height:1.2; margin:0 0 6px; }
+  .neglect p{ margin:0; color:var(--mute); font-size:.95rem; }
+  .neglect article:last-child h3{ font-size:1.3rem; }
+  .neglect article:last-child .wk{ color:var(--ink); }
   .neglect-cta{ margin-top:28px; }
-  @media (max-width:820px){ .neglect{ grid-template-columns:1fr; } }
+  @media (max-width:960px){
+    .neglect{ grid-template-columns:1fr; gap:0; }
+    .neglect::before{ display:none; }
+    .neglect article:not(:last-child)::after{ content:""; position:absolute; left:7px; top:18px; bottom:-2px; width:2px; background:var(--aqua); }
+    .neglect article:nth-last-child(2)::after{ background:linear-gradient(180deg,var(--aqua),var(--ink)); }
+    .neglect article{ padding:0 0 26px 40px; }
+    .neglect article:last-child{ padding-bottom:0; }
+    .neglect article::before{ top:2px; }
+  }
   /* Floating filter teaser (bottom right) */
   .promo{ position:fixed; right:16px; bottom:16px; z-index:70; width:min(360px,calc(100vw - 32px)); background:var(--white); color:var(--ink); border-radius:var(--r); box-shadow:0 18px 50px rgba(27,42,51,.22); border:1px solid var(--line); overflow:hidden; transform:translateY(130%); opacity:0; transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s; }
   .promo.on{ transform:none; opacity:1; }
