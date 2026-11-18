@@ -553,6 +553,10 @@
   /* Hero scrim: photo shows at the top, text sits on near-solid paper */
   .hero::after{ background:linear-gradient(180deg, rgba(255,255,255,.1) 0%, rgba(255,255,255,0) 18%, rgba(255,255,255,.08) 40%, rgba(255,255,255,.6) 62%, rgba(255,255,255,.92) 80%, rgba(255,255,255,.97) 100%); }
   .hero-water{ opacity:.3; }
+  /* Small hero copy and buttons sit on frosted glass, so they read over the dark photo */
+  .hero-txt{ background:rgba(255,255,255,.78); -webkit-backdrop-filter:blur(16px) saturate(160%); backdrop-filter:blur(16px) saturate(160%); padding:14px 18px; border-radius:16px; box-shadow:0 6px 24px rgba(27,42,51,.10); }
+  .hero-ctas a{ background-color:rgba(255,255,255,.85); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+  @media (prefers-reduced-transparency: reduce){ .hero-txt, .hero-ctas a{ background:#fff; -webkit-backdrop-filter:none; backdrop-filter:none; } }
 
   /* ---- Phone widths: nothing may be wider than the screen ---- */
   html, body{ overflow-x:clip; }
