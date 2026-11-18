@@ -640,11 +640,6 @@
           <a class="pill pill-line num" href="tel:+420777267377">Zavolat 777&nbsp;267&nbsp;377</a>
         </div>
       </div>
-      <div class="hero-facts num">
-        <div class="fact"><span>Výjezd</span><b data-p="trip-bd">500 Kč bez DPH</b></div>
-        <div class="fact"><span>Ozveme se</span><b>do 24 hodin</b></div>
-        <div class="fact"><span>Opravujeme</span><b>všechny značky</b></div>
-      </div>
     </div>
   </section>
 
@@ -895,7 +890,7 @@
       </div>
       <div class="contact">
         <div class="rv">
-          <p class="lead">Napište nebo zavolejte.</p>
+          <p class="lead">Napište nebo zavolejte. Ozveme se do 24 hodin.</p>
           <div class="lines" style="margin-top:28px">
             <div class="line"><small>Telefon</small><a class="num" href="tel:+420777267377">+420&nbsp;777&nbsp;267&nbsp;377</a><button class="copy" type="button" data-copy="+420 777 267 377" aria-label="Kopírovat telefon">Kopírovat</button></div>
             <div class="line"><small>E-mail</small><a href="mailto:info@spaaquarelax.cz">info@spaaquarelax.cz</a><button class="copy" type="button" data-copy="info@spaaquarelax.cz" aria-label="Kopírovat e-mail">Kopírovat</button></div>
@@ -1399,7 +1394,7 @@
   tilesEl.innerHTML = works.map(function(w, i){
     return '<button type="button" class="tile ph' + (i === 0 ? ' big' : '') + '" data-c="' + w[0] + '" data-i="' + i + '" aria-label="Zvětšit: ' + w[2] + '">' +
       '<img class="bw" src="img/t-' + w[1] + '.jpg" alt="" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async" width="900" height="675">' +
-      '<span class="tile-cap"><span>' + w[2] + '</span><i>' + CAT[w[0]] + '</i></span></button>';
+      '<span class="tile-cap"><span>' + w[2] + '</span></span></button>';
   }).join('');
   var tileEls = tilesEl.querySelectorAll('.tile');
   function layoutTiles(){
