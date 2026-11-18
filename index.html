@@ -214,6 +214,8 @@
   .season-grid{ display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr); gap:clamp(28px,5vw,72px); margin-top:clamp(28px,3vw,48px); align-items:start; }
   @media (max-width:960px){ .season-grid{ grid-template-columns:1fr; } }
   .season-l{ display:grid; gap:20px; justify-items:start; }
+  .season-photo{ margin:0; width:100%; }
+  .season-photo img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r); box-shadow:0 10px 30px rgba(27,42,51,.12); }
   .seg-row{ display:flex; align-items:center; gap:14px 18px; flex-wrap:wrap; }
   .seg-hint{ display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; }
   .seg-hint svg{ animation:hintNudge 1.4s ease-in-out infinite; }
@@ -738,6 +740,7 @@
         <div class="season-l rv">
           <p class="eyebrow">Sezónní servis</p>
           <p class="lead">Mráz umí roztrhnout čerpadlo za jedinou noc.</p>
+          <figure class="season-photo"><img src="img/IMG_3514.jpg" width="1600" height="1200" alt="Rozsvícená vířivka pod zastřešením za soumraku" loading="lazy"></figure>
           <div class="seg-row">
           <div class="seg nudge" id="seg" role="tablist" aria-label="Sezónní servis" data-pos="1">
             <span class="seg-thumb" aria-hidden="true"></span>
