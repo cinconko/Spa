@@ -556,6 +556,8 @@
   /* Small hero copy and buttons sit on frosted glass, so they read over the dark photo */
   .hero-txt{ background:rgba(255,255,255,.78); -webkit-backdrop-filter:blur(16px) saturate(160%); backdrop-filter:blur(16px) saturate(160%); padding:14px 18px; border-radius:16px; box-shadow:0 6px 24px rgba(27,42,51,.10); }
   .hero-ctas a{ background-color:rgba(255,255,255,.85); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+  .hero .wordmark{ color:#fff; text-shadow:0 2px 30px rgba(10,25,35,.35), 0 1px 3px rgba(10,25,35,.25); }
+  .hero::after{ background:linear-gradient(180deg, rgba(10,25,35,.28) 0%, rgba(10,25,35,.12) 30%, rgba(255,255,255,0) 45%, rgba(255,255,255,.6) 62%, rgba(255,255,255,.92) 80%, rgba(255,255,255,.97) 100%); }
   @media (prefers-reduced-transparency: reduce){ .hero-txt, .hero-ctas a{ background:#fff; -webkit-backdrop-filter:none; backdrop-filter:none; } }
 
   /* ---- Phone widths: nothing may be wider than the screen ---- */
@@ -1046,6 +1048,8 @@
     if(frost < 0.01) return;
     // Frost on a light page: pale icy aqua, thin, fading in with the frost amount.
     sCtx.strokeStyle = 'rgba(79,184,217,' + (0.55*frost).toFixed(3) + ')'; sCtx.lineCap = 'round';
+    // Clip the frost to the middle of the section, so no spike crosses the wavy edges of the sections above and below.
+    sCtx.save(); sCtx.beginPath(); sCtx.rect(0, 56, w, Math.max(0, h - 112)); sCtx.clip();
     crystals.forEach(function(c){
       var L = c.len * frost, ex = c.x + Math.cos(c.a)*L, ey = c.y + Math.sin(c.a)*L;
       sCtx.lineWidth = 1.4; sCtx.beginPath(); sCtx.moveTo(c.x, c.y); sCtx.lineTo(ex, ey); sCtx.stroke();
@@ -1058,6 +1062,7 @@
         sCtx.beginPath(); sCtx.moveTo(bx, by); sCtx.lineTo(bx + Math.cos(c.a - b.s*1.05)*bl*0.6, by + Math.sin(c.a - b.s*1.05)*bl*0.6); sCtx.stroke();
       });
     });
+    sCtx.restore();
     clearUnderText();
   }
   // Keep the spikes off the content: repaint paper behind every text block, the tabs, the button and the card.
