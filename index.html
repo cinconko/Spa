@@ -484,6 +484,20 @@
   .fixed-row small{ display:block; color:var(--mute); font-size:.9rem; margin-top:4px; }
   .price-note{ margin-top:18px; color:var(--mute); max-width:60ch; }
   .vat-row{ display:flex; justify-content:flex-end; margin-top:24px; }
+  /* Price list without the calculator: rates on the left, VAT switch + fixed prices + note on the right */
+  .price > .stats{ grid-column:1; grid-row:1 / span 4; }
+  .price{ grid-template-rows:auto auto auto 1fr; row-gap:20px; }
+  @media (max-width:960px){ .price{ grid-template-rows:none; } }
+  .price > :not(.stats){ grid-column:2; }
+  .price .vat-row{ margin-top:0; justify-content:flex-start; }
+  .price .fixed{ margin-top:0; }
+  .stats b{ width:7ch; }
+  /* Czech accents (Ž Ř Í Č É) need room above the cap height, so big headings get a little more leading */
+  .big{ line-height:1.04; }
+  /* Tighter section rhythm: less empty space between sections */
+  .sec{ padding-block:clamp(56px,7vw,104px); }
+  .spec dd{ text-align:left; }
+  @media (max-width:960px){ .price > .stats, .price > :not(.stats){ grid-column:1; grid-row:auto; } }
   /* Calm, colourful "what happens" section */
   .neglect{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:clamp(28px,4vw,48px); }
   .neglect article{ background:var(--white); border:1px solid var(--line); border-radius:var(--r); padding:24px; }
@@ -660,27 +674,27 @@
         <a class="svc ph rv" href="#kontakt" data-service="Servis nebo oprava vířivky">
           <h3>Servis a opravy</h3>
           <div class="frame"><img class="bw" src="img/t-IMG_1597.jpg" alt="" width="900" height="675" loading="lazy" decoding="async"></div>
-          <dl class="spec"><div><dt>Co</dt><dd>Čerpadla, trysky, filtrace, elektronika</dd></div></dl>
+          <dl class="spec"><div><dd>Čerpadla, trysky, filtrace, elektronika</dd></div></dl>
         </a>
         <a class="svc ph rv" href="#sezona">
           <h3>Zazimování</h3>
           <div class="frame"><img class="bw" src="img/t-IMG_7144.jpg" alt="" width="675" height="900" loading="lazy" decoding="async"></div>
-          <dl class="spec"><div><dt>Co</dt><dd>Mráz si na technologii nepřijde</dd></div></dl>
+          <dl class="spec"><div><dd>Mráz si na technologii nepřijde</dd></div></dl>
         </a>
         <a class="svc ph rv" href="#kontakt" data-service="Technologie vody">
           <h3>Technologie</h3>
           <div class="frame"><img class="bw" src="img/t-IMG_3042.jpg" alt="" width="900" height="675" loading="lazy" decoding="async"></div>
-          <dl class="spec"><div><dt>Co</dt><dd>Úprava vody moderní technologií</dd></div></dl>
+          <dl class="spec"><div><dd>Úprava vody moderní technologií</dd></div></dl>
         </a>
         <a class="svc ph rv" href="#kontakt" data-service="Stavba na klíč">
           <h3>Stavby na klíč</h3>
           <div class="frame"><img class="bw" src="img/t-IMG_3630.jpg" alt="" width="900" height="675" loading="lazy" decoding="async"></div>
-          <dl class="spec"><div><dt>Co</dt><dd>Od výkopu po první koupel</dd></div></dl>
+          <dl class="spec"><div><dd>Od výkopu po první koupel</dd></div></dl>
         </a>
         <a class="svc ph rv" href="#kontakt" data-service="Servis nebo oprava vířivky">
           <h3>Havárie</h3>
           <div class="frame"><img class="bw" src="img/t-IMG_10982.jpg" alt="" width="675" height="900" loading="lazy" decoding="async"></div>
-          <dl class="spec"><div><dt>Co</dt><dd>Teče, nehřeje, hlásí chybu?</dd></div></dl>
+          <dl class="spec"><div><dd>Teče, nehřeje, hlásí chybu?</dd></div></dl>
         </a>
       </div>
       <div class="b2b rv">
