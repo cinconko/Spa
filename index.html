@@ -783,7 +783,7 @@
     <div class="wrap">
       <div class="sec-head rv">
         <h2 class="big"><span>Co se stane,</span><span class="i1">když vířivku</span><span class="i2">nečistíte?</span></h2>
-        <span class="sec-no" aria-hidden="true">/03b</span>
+        <span class="sec-no" aria-hidden="true">/04</span>
       </div>
       <div class="sec-intro rv">
         <p class="lead">Zanedbání se sčítá. Proto servis dvakrát ročně.</p>
@@ -807,7 +807,7 @@
     <div class="wrap">
       <div class="sec-head rv">
         <h2 class="big"><span>Kam</span><span class="i1">jezdíme</span></h2>
-        <span class="sec-no" aria-hidden="true">/04</span>
+        <span class="sec-no" aria-hidden="true">/05</span>
       </div>
       <div class="area">
         <div class="area-l rv">
@@ -866,7 +866,7 @@
     <div class="wrap">
       <div class="sec-head rv">
         <h2 class="big"><span>Naše</span><span class="i1">realizace</span></h2>
-        <span class="sec-no" aria-hidden="true">/05</span>
+        <span class="sec-no" aria-hidden="true">/06</span>
       </div>
       <div class="filters" role="group" aria-label="Filtrovat realizace">
         <button type="button" aria-pressed="true" data-f="vse">Vše</button>
@@ -897,7 +897,7 @@
     <div class="wrap">
       <div class="sec-head rv">
         <h2 class="big"><span>Časté</span><span class="i1">dotazy</span></h2>
-        <span class="sec-no" aria-hidden="true">/06</span>
+        <span class="sec-no" aria-hidden="true">/07</span>
       </div>
       <div class="faq rv">
         <details>
@@ -916,7 +916,7 @@
     <div class="wrap">
       <div class="sec-head rv">
         <h2 class="big"><span>Pojďme to</span><span class="i1">vyřešit.</span></h2>
-        <span class="sec-no" aria-hidden="true">/07</span>
+        <span class="sec-no" aria-hidden="true">/08</span>
       </div>
       <div class="contact">
         <div class="rv">
@@ -980,8 +980,9 @@
 
 <footer>
   <div class="wrap foot">
-    <span>© 2026 Spa aqua relax, IČO 07010397</span>
-    <span>Velké Přílepy, Praha-západ</span>
+    <span>© 2026 SPA AQUA RELAX, s.r.o. · IČO 17327105 · DIČ CZ17327105</span>
+    <span>Sídlo: U Rybníčku 234, 252 64 Velké Přílepy · zapsáno u Městského soudu v Praze, C 369980</span>
+    <span><a href="https://instalateripohotovost.cz/" target="_blank" rel="noopener">Instalatérské práce</a></span>
   </div>
 </footer>
 
@@ -1337,13 +1338,43 @@
     else { selectPlace('Vybrané místo', ll[0], ll[1], null); }
   });
   function norm(s){ return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim(); }
-  var townInput = document.getElementById('town');
+  // All Czech municipalities (~6,300) live in obce.js, loaded on first focus so the page itself stays light.
+  var townInput = document.getElementById('town'), obceList = null, obceLoading = null;
+  function escAttr(s){ return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+  function buildObce(){
+    var D = window.OBCE, counts = {};
+    D.obce.forEach(function(o){ counts[norm(o[0])] = (counts[norm(o[0])] || 0) + 1; });
+    obceList = D.obce.map(function(o){
+      var dup = counts[norm(o[0])] > 1;               // same name in several okresů → show the okres too
+      return { name:o[0], label: dup ? o[0] + ' (okres ' + D.okresy[o[3]] + ')' : o[0], lat:o[1], lon:o[2] };
+    });
+    document.getElementById('townList').innerHTML = obceList.map(function(o){ return '<option value="' + escAttr(o.label) + '"></option>'; }).join('');
+  }
+  function loadObce(){
+    if(obceLoading) return obceLoading;
+    obceLoading = new Promise(function(resolve, reject){
+      var s = document.createElement('script');
+      s.src = 'obce.js'; s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    }).then(buildObce).catch(function(){ obceLoading = null; });  // on failure the 24 map towns still work
+    return obceLoading;
+  }
+  function findPlace(q){
+    var i = towns.findIndex(function(t){ return norm(t[0]) === q || norm(t[1]) === q; });
+    if(i > -1) return { name:towns[i][0], lat:towns[i][2], lon:towns[i][3], g:townEls[i] };
+    if(!obceList) return null;
+    var o = obceList.find(function(e){ return norm(e.label) === q || norm(e.name) === q; })
+         || obceList.find(function(e){ return norm(e.label).indexOf(q) === 0; });
+    return o ? { name:o.label, lat:o.lat, lon:o.lon, g:null } : null;
+  }
+  townInput.addEventListener('focus', loadObce);
   townInput.addEventListener('change', function(){
     var q = norm(townInput.value); if(!q) return;
-    var i = towns.findIndex(function(t){ return norm(t[0]) === q || norm(t[1]) === q; });
-    if(i < 0){ i = towns.findIndex(function(t){ return norm(t[0]).indexOf(q) === 0; }); }
-    if(i > -1){ selectPlace(towns[i][0], towns[i][2], towns[i][3], townEls[i]); }
-    else { document.getElementById('rTown').textContent = townInput.value; document.getElementById('rMeta').textContent = 'Obec v seznamu nemáme, klikněte na její místo v mapě.'; }
+    loadObce().then(function(){
+      var hit = findPlace(q);
+      if(hit){ selectPlace(hit.name, hit.lat, hit.lon, hit.g); }
+      else { document.getElementById('rTown').textContent = townInput.value; document.getElementById('rMeta').textContent = 'Obec v seznamu nemáme, klikněte na její místo v mapě.'; }
+    });
   });
   document.getElementById('rAsk').addEventListener('click', function(){
     var msg = document.getElementById('f-msg'); if(place && !msg.value.trim()){ msg.value = 'Obec: ' + place.name + '. '; }
