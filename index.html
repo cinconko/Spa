@@ -501,12 +501,15 @@
   .spec dd{ text-align:left; }
   @media (max-width:960px){ .price > .stats, .price > :not(.stats){ grid-column:1; grid-row:auto; } }
   /* Calm, colourful "what happens" section */
-  /* Timeline: neglect gets worse left to right, ending in the expensive breakdown */
-  .neglect{ position:relative; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:0 clamp(12px,1.6vw,24px); margin-top:clamp(36px,5vw,64px); }
-  .neglect::before{ content:""; position:absolute; left:0; right:0; top:7px; height:2px; background:linear-gradient(90deg,var(--aqua),var(--ink)); border-radius:2px; }
-  .neglect article{ position:relative; background:none; border:0; padding:34px 0 0; }
-  .neglect article::before{ content:""; position:absolute; left:0; top:0; width:16px; height:16px; border-radius:50%; background:var(--aqua); box-shadow:0 0 0 5px var(--paper); }
-  .neglect article:last-child::before{ background:var(--ink); }
+  /* Cost-of-neglect curve: regular servicing stays flat and cheap, neglect climbs to the expensive breakdown */
+  .neglect{ position:relative; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:0; margin-top:clamp(20px,3vw,40px); padding:44px 8px 0; }
+  .neglect-chart{ position:absolute; left:8px; right:8px; top:44px; width:calc(100% - 16px); height:190px; overflow:visible; }
+  .ng-cap{ position:absolute; font-size:.78rem; font-weight:700; letter-spacing:.04em; }
+  .ng-low{ left:8px; top:242px; color:var(--aqua-d); }
+  .ng-high{ right:8px; top:8px; color:var(--ink); }
+  .neglect article{ position:relative; background:none; border:0; padding:246px 14px 0 0; }
+  .neglect article::before{ content:""; position:absolute; left:-8px; top:calc(var(--y) - 8px); width:16px; height:16px; border-radius:50%; background:var(--aqua); box-shadow:0 0 0 5px var(--paper); }
+  .neglect article:last-child::before{ background:var(--ink); width:20px; height:20px; left:-10px; top:calc(var(--y) - 10px); }
   .neglect .wk{ display:block; font-weight:800; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--aqua-d); margin-bottom:8px; }
   .neglect h3{ font-size:1.1rem; line-height:1.2; margin:0 0 6px; }
   .neglect p{ margin:0; color:var(--mute); font-size:.95rem; }
@@ -514,13 +517,14 @@
   .neglect article:last-child .wk{ color:var(--ink); }
   .neglect-cta{ margin-top:28px; }
   @media (max-width:960px){
-    .neglect{ grid-template-columns:1fr; gap:0; }
-    .neglect::before{ display:none; }
-    .neglect article:not(:last-child)::after{ content:""; position:absolute; left:7px; top:18px; bottom:-2px; width:2px; background:var(--aqua); }
-    .neglect article:nth-last-child(2)::after{ background:linear-gradient(180deg,var(--aqua),var(--ink)); }
+    .neglect{ grid-template-columns:1fr; padding:0; margin-top:clamp(28px,4vw,48px); }
+    .neglect-chart, .ng-cap{ display:none; }
     .neglect article{ padding:0 0 26px 40px; }
     .neglect article:last-child{ padding-bottom:0; }
-    .neglect article::before{ top:2px; }
+    .neglect article::before, .neglect article:last-child::before{ left:0; top:2px; width:16px; height:16px; }
+    .neglect article:last-child::before{ width:20px; height:20px; left:-2px; }
+    .neglect article:not(:last-child)::after{ content:""; position:absolute; left:7px; top:18px; bottom:-2px; width:2px; background:var(--aqua); }
+    .neglect article:nth-last-child(2)::after{ background:linear-gradient(180deg,var(--aqua),var(--ink)); }
   }
   /* Floating filter teaser (bottom right) */
   .promo{ position:fixed; right:16px; bottom:16px; z-index:70; width:min(360px,calc(100vw - 32px)); background:var(--white); color:var(--ink); border-radius:var(--r); box-shadow:0 18px 50px rgba(27,42,51,.22); border:1px solid var(--line); overflow:hidden; transform:translateY(130%); opacity:0; transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s; }
@@ -793,12 +797,13 @@
         <p class="lead">Zanedbání se sčítá. Proto servis dvakrát ročně.</p>
       </div>
       <div class="neglect">
-        <article class="rv"><span class="wk">Týden 1–2</span><h3>Voda zakalí</h3><p>Bakterie a řasy, voda zapáchá.</p></article>
-        <article class="rv"><span class="wk">Měsíc 1–3</span><h3>Ucpe se filtr</h3><p>Čerpadlo se přehřívá, trysky slábnou.</p></article>
-        <article class="rv"><span class="wk">Půl roku</span><h3>Vodní kámen</h3><p>Ohřev topí hůř a může odejít.</p></article>
-        <article class="rv"><span class="wk">Půl roku</span><h3>Těsnění a potrubí</h3><p>Skryté úniky poškodí konstrukci.</p></article>
-        <article class="rv"><span class="wk">Sezóna</span><h3>Mráz</h3><p>Bez zazimování popraskají spoje i čerpadlo.</p></article>
-        <article class="rv"><span class="wk">Výsledek</span><h3>Drahá havárie</h3><p>Uprostřed léta, kdy vířivku chcete nejvíc.</p></article>
+        <svg class="neglect-chart" viewBox="0 0 600 190" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ngA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4fb8d9"/><stop offset="1" stop-color="#1b2a33"/></linearGradient><linearGradient id="ngF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a33" stop-opacity=".16"/><stop offset="1" stop-color="#4fb8d9" stop-opacity="0"/></linearGradient></defs><path d="M0 176 C16.7 174.3 66.7 171.0 100 166 C133.3 161.0 166.7 155.3 200 146 C233.3 136.7 266.7 124.0 300 110 C333.3 96.0 366.7 78.3 400 62 C433.3 45.7 466.7 21.7 500 12 C533.3 2.3 583.3 5.3 600 4 L600 190 L0 190Z" fill="url(#ngF)"/><line x1="0" y1="187" x2="600" y2="187" stroke="#2a8fb0" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M0 176 C16.7 174.3 66.7 171.0 100 166 C133.3 161.0 166.7 155.3 200 146 C233.3 136.7 266.7 124.0 300 110 C333.3 96.0 366.7 78.3 400 62 C433.3 45.7 466.7 21.7 500 12 C533.3 2.3 583.3 5.3 600 4" fill="none" stroke="url(#ngA)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><span class="ng-cap ng-low">Pravidelný servis: náklady pořád stejné</span><span class="ng-cap ng-high">Zanedbání: náklady rostou</span>
+        <article class="rv" style="--y:176px"><span class="wk">Týden 1–2</span><h3>Voda zakalí</h3><p>Bakterie a řasy, voda zapáchá.</p></article>
+        <article class="rv" style="--y:166px"><span class="wk">Měsíc 1–3</span><h3>Ucpe se filtr</h3><p>Čerpadlo se přehřívá, trysky slábnou.</p></article>
+        <article class="rv" style="--y:146px"><span class="wk">Půl roku</span><h3>Vodní kámen</h3><p>Ohřev topí hůř a může odejít.</p></article>
+        <article class="rv" style="--y:110px"><span class="wk">Půl roku</span><h3>Těsnění a potrubí</h3><p>Skryté úniky poškodí konstrukci.</p></article>
+        <article class="rv" style="--y:62px"><span class="wk">Sezóna</span><h3>Mráz</h3><p>Bez zazimování popraskají spoje i čerpadlo.</p></article>
+        <article class="rv" style="--y:12px"><span class="wk">Výsledek</span><h3>Drahá havárie</h3><p>Uprostřed léta, kdy vířivku chcete nejvíc.</p></article>
       </div>
       <div class="neglect-cta rv">
         <a class="pill pill-black" href="#kontakt" data-service="Servisní smlouva pro firmu">Domluvit půlroční servis<span class="dot" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11L11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
