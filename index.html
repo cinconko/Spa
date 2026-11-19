@@ -395,6 +395,8 @@
   .faq summary::-webkit-details-marker{ display:none; }
   .faq summary i{ flex:none; width:40px; height:40px; border-radius:50%; background:var(--ink); color:var(--white); display:grid; place-items:center; font-style:normal; font-size:1.3rem; transition:transform .3s cubic-bezier(.2,.8,.2,1); }
   .faq details[open] summary i{ transform:rotate(45deg); }
+  .faq details.closing summary i{ transform:none; }
+  .faq summary i{ transition-timing-function:cubic-bezier(.65,0,.35,1); transition-duration:.42s; }
   .faq details p{ padding:0 0 24px; color:var(--mute); max-width:60ch; font-size:1.1rem; }
 
   /* Contact */
@@ -1515,6 +1517,34 @@
     var above = prev ? bg(prev) : null, own = bg(sec);
     if(!above || above === own || (prev && prev.classList.contains('hero'))){ sec.classList.add('no-wave'); return; }
     sec.style.setProperty('--wave', above);
+  });
+})();
+
+// FAQ: answers roll open and shut with an ease-in-out. Each move starts from the height on screen, so a second tap mid-motion reverses smoothly.
+(function(){
+  var EASE = 'cubic-bezier(.65,0,.35,1)', MS = 420;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('animate' in Element.prototype)) return;
+  document.querySelectorAll('.faq details').forEach(function(d){
+    var sum = d.querySelector('summary'), p = d.querySelector('p'), anim = null, pAnim = null;
+    sum.addEventListener('click', function(e){
+      e.preventDefault();
+      var from = d.getBoundingClientRect().height, pFrom = parseFloat(getComputedStyle(p).opacity);
+      var opening = !d.open || d.classList.contains('closing');
+      if(anim){ anim.cancel(); pAnim.cancel(); }
+      d.classList.toggle('closing', !opening);
+      d.open = true;
+      var chrome = d.offsetHeight - d.clientHeight;
+      var to = opening ? d.getBoundingClientRect().height : sum.offsetHeight + chrome;
+      d.style.overflow = 'hidden';
+      anim = d.animate({ height:[from + 'px', to + 'px'] }, { duration:MS, easing:EASE, fill:'forwards' });
+      pAnim = p.animate({ opacity:[pFrom, opening ? 1 : 0] }, { duration:MS, easing:EASE, fill:'forwards' });
+      var mine = anim;
+      mine.onfinish = function(){
+        if(anim !== mine) return;
+        if(!opening){ d.open = false; d.classList.remove('closing'); }
+        d.style.overflow = ''; mine.cancel(); pAnim.cancel(); anim = null; pAnim = null;
+      };
+    });
   });
 })();
 </script>
