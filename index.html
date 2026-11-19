@@ -1569,6 +1569,7 @@
   function bg(el){ while(el){ var c = getComputedStyle(el).backgroundColor; if(c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent'){ return c; } el = el.parentElement; } return 'rgb(255, 255, 255)'; }
   document.querySelectorAll('.sec').forEach(function(sec){
     var prev = sec.previousElementSibling;
+    while(prev && prev.tagName !== 'SECTION'){ prev = prev.previousElementSibling; }  // skip floating widgets such as the promo pill
     var above = prev ? bg(prev) : null, own = bg(sec);
     if(!above || above === own || (prev && prev.classList.contains('hero'))){ sec.classList.add('no-wave'); return; }
     sec.style.setProperty('--wave', above);
