@@ -103,7 +103,7 @@
   .hero{ position:relative; min-height:max(640px,100svh); display:flex; flex-direction:column; justify-content:flex-end; color:var(--white); overflow:hidden; background:var(--ink); }
   .hero-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.04); animation:heroIn 2.4s cubic-bezier(.2,.8,.2,1) both; }
   @keyframes heroIn{ from{ transform:scale(1.14); opacity:.4; } }
-  .hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.1) 30%, rgba(0,0,0,.25) 55%, rgba(0,0,0,.88) 100%); }
+  .hero::after{ content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.1) 30%, rgba(0,0,0,.25) 55%, rgba(0,0,0,.88) 100%); }
   .hero-in{ position:relative; z-index:1; padding-top:120px; padding-bottom:clamp(20px,3vw,36px); display:grid; gap:clamp(24px,3vw,40px); }
   .wordmark{ font-size:clamp(4rem,15vw,15rem); line-height:.84; letter-spacing:-0.06em; text-transform:uppercase; font-weight:800; }
   .wordmark span{ display:block; }
@@ -1506,15 +1506,28 @@
 
   // ---------- Lightbox (full colour) ----------
   var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), lbAt = 0;
+  var lbSolo = false, lbNav = document.querySelectorAll('#lbPrev, #lbNext');
+  function lbOpen(){ if(typeof lb.showModal === 'function'){ lb.showModal(); } else { lb.setAttribute('open',''); } }
   function lbShow(k){
+    if(lbSolo) return;                              // single photo: arrows and swipes do nothing
     lbAt = (k + shown.length) % shown.length;
     var w = works[shown[lbAt]];
     lbImg.src = 'img/' + w[1] + '.jpg'; lbImg.alt = w[2]; lbCap.textContent = w[2];
   }
   tileEls.forEach(function(t){
     t.addEventListener('click', function(){
-      lbShow(shown.indexOf(+t.dataset.i));
-      if(typeof lb.showModal === 'function'){ lb.showModal(); } else { lb.setAttribute('open',''); }
+      lbSolo = false; lbNav.forEach(function(b){ b.hidden = false; });
+      lbShow(shown.indexOf(+t.dataset.i)); lbOpen();
+    });
+  });
+  // Other photos (service cards, hero, Mimo bazény): a tap enlarges that photo instead of jumping down the page.
+  document.querySelectorAll('.svc .frame img, .side-photo img, .hero-img').forEach(function(img){
+    var svc = img.closest('.svc'), cap = svc ? svc.querySelector('h3').textContent : img.alt;
+    img.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      lbSolo = true; lbNav.forEach(function(b){ b.hidden = true; });
+      lbImg.src = img.getAttribute('src').replace('/t-', '/'); lbImg.alt = cap; lbCap.textContent = cap;
+      lbOpen();
     });
   });
   function lbClose(){ if(lb.close){ lb.close(); } else { lb.removeAttribute('open'); } }
