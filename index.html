@@ -409,11 +409,17 @@
   .line a, .line > span{ font-size:clamp(1.2rem,2vw,1.6rem); font-weight:700; letter-spacing:-0.02em; text-decoration:none; overflow-wrap:anywhere; }
   .copy{ min-height:32px; padding:0 14px; border-radius:999px; border:1px solid var(--line-d); background:transparent; color:var(--white); font:700 .75rem var(--font); letter-spacing:.06em; text-transform:uppercase; cursor:pointer; }
   .copy:hover{ background:rgba(255,255,255,.1); }
-  .sister{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px; }
-  @media (max-width:520px){ .sister{ grid-template-columns:1fr; } }
-  .sister div{ padding:16px; border-radius:14px; background:var(--card); border:1px solid var(--line-d); }
-  .sister b{ display:block; }
-  .sister span{ color:var(--mute-d); font-size:.95rem; }
+  /* Instalace a zemní práce: dvě velké karty s fotkou */
+  .side{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px,2vw,24px); }
+  @media (max-width:760px){ .side{ grid-template-columns:1fr; } }
+  .side-card{ background:var(--paper-2); border:1px solid var(--line); border-radius:24px; overflow:hidden; display:flex; flex-direction:column; }
+  .side-photo{ aspect-ratio:4 / 3; overflow:hidden; background:var(--paper-2); }
+  .side-photo img{ display:block; width:100%; height:100%; object-fit:cover; }
+  .side-photo.todo{ display:grid; place-items:center; background:repeating-linear-gradient(45deg, #e6eff3 0 14px, #f3f8fa 14px 28px); color:var(--mute); font-size:.9rem; letter-spacing:.02em; }
+  .side-body{ padding:clamp(20px,3vw,32px); display:flex; flex-direction:column; gap:12px; flex:1; }
+  .side-body h3{ margin:0; font-size:clamp(1.5rem,2.6vw,2.2rem); line-height:1.08; letter-spacing:-0.02em; }
+  .side-body p{ margin:0 0 auto; color:var(--mute); }
+  .side-body .pill{ align-self:flex-start; margin-top:12px; }
   .form{ border-radius:24px; background:var(--card); border:1px solid var(--line-d); padding:clamp(20px,3vw,36px); display:grid; gap:16px; }
   .form h3{ font-size:1.4rem; letter-spacing:-0.02em; text-transform:uppercase; }
   .row2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
@@ -893,6 +899,32 @@
     </div>
   </section>
 
+  <section class="sec light" id="jinak" aria-labelledby="jinak-h">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2 class="big" id="jinak-h"><span>Mimo</span><span class="i1">bazény</span></h2>
+      </div>
+      <div class="side">
+        <article class="side-card rv">
+          <div class="side-photo"><img src="img/t-IMG_10982.jpg" alt="Technologická místnost s čerpadly a rozvody" width="675" height="900" loading="lazy" decoding="async"></div>
+          <div class="side-body">
+            <h3>Instalatérské a topenářské práce</h3>
+            <p>Rozvody, čerpadla, topení a výměny armatur, i mimo bazén.</p>
+            <a class="pill pill-black" href="#kontakt" data-service="Instalatérské práce">Poptat instalatéra<span class="dot" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11L11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+        </article>
+        <article class="side-card rv">
+          <div class="side-photo todo" role="img" aria-label="Fotka zemních prací se doplní"><span>Fotka zemních prací</span></div>
+          <div class="side-body">
+            <h3>Zemní a výkopové práce</h3>
+            <p>Výkopy, přípojky a terénní úpravy kolem bazénu i domu.</p>
+            <a class="pill pill-black" href="#kontakt" data-service="Zemní a výkopové práce">Poptat výkop<span class="dot" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 11L11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="sec light" id="dotazy">
     <div class="wrap">
       <div class="sec-head rv">
@@ -925,10 +957,6 @@
             <div class="line"><small>Telefon</small><a class="num" href="tel:+420777267377">+420&nbsp;777&nbsp;267&nbsp;377</a><button class="copy" type="button" data-copy="+420 777 267 377" aria-label="Kopírovat telefon">Kopírovat</button></div>
             <div class="line"><small>E-mail</small><a href="mailto:info@spaaquarelax.cz">info@spaaquarelax.cz</a><button class="copy" type="button" data-copy="info@spaaquarelax.cz" aria-label="Kopírovat e-mail">Kopírovat</button></div>
             <div class="line"><small>Adresa</small><span>U Rybníčku 233, 252 64 Velké Přílepy</span></div>
-          </div>
-          <div class="sister">
-            <div><b>Instalatérské a topenářské práce</b></div>
-            <div><b>Zemní a výkopové práce</b></div>
           </div>
         </div>
         <form class="form rv" id="form" novalidate>
