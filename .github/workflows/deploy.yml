@@ -6,7 +6,7 @@ name: Deploy to servisvirivychvan.cz
 on:
   push:
     branches: [main]
-    paths: ['*.html', 'obce.js', 'img/**', '.github/workflows/deploy.yml']
+    paths: ['*.html', '*.php', 'obce.js', 'img/**', '.github/workflows/deploy.yml']
   workflow_dispatch:
 
 permissions:
@@ -27,6 +27,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Check PHP syntax
+        run: php -l poptavka-filtr.php
 
       - name: Check that the FTP server is reachable
         env:
@@ -51,7 +54,7 @@ jobs:
           printf 'user = "%s:%s"\n' "$FTP_USER" "$pw" | curl -sS -K - \
             --ssl-reqd --fail-early --ftp-create-dirs --connect-timeout 30 \
             -T "img/{$images}" "$url/img/" \
-            -T "{filtr.html,obce.js,ochrana-osobnich-udaju.html}" "$url/" \
+            -T "{poptavka-filtr.php,filtr.html,obce.js,ochrana-osobnich-udaju.html}" "$url/" \
             -T index.html "$url/index.html"
 
       - name: Check the live site
@@ -61,3 +64,6 @@ jobs:
             curl -fsS --retry 3 -m 30 "$site/$f?v=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" | cmp - "$f"
             echo "$f is live"
           done
+          # A plain visit must be refused with 405: proves the script runs, without sending an e-mail.
+          [ "$(curl -s -o /dev/null -w '%{http_code}' -m 30 "$site/poptavka-filtr.php")" = 405 ]
+          echo "poptavka-filtr.php runs"
