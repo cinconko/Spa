@@ -489,8 +489,14 @@
   .steps li{ counter-increment:s; padding-top:16px; border-top:2px solid var(--aqua); font-size:1.25rem; }
   .steps li::before{ content:counter(s) "."; margin-right:.4em; color:var(--aqua-d); font-weight:700; }
   @media (max-width:640px){ .steps{ grid-template-columns:1fr 1fr; } }
-  .brands{ margin-top:var(--gap); color:var(--mute); font-size:1.05rem; max-width:80ch; }
-  .brands b{ color:var(--ink); }
+  /* Brand names drift past; the second, hidden-from-readers copy makes the loop seamless */
+  .brands-note{ margin-top:var(--gap); font-weight:700; }
+  .brands{ overflow:hidden; margin-top:14px; padding-block:22px; border-block:1px solid var(--line); -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+  .brand-row{ display:flex; width:max-content; animation:drift 45s linear infinite; }
+  .brand-row span{ padding-right:clamp(36px,4.5vw,64px); font-size:clamp(1.5rem,2.6vw,2.2rem); font-weight:700; line-height:1.2; letter-spacing:-0.025em; white-space:nowrap; }
+  .brands:hover .brand-row{ animation-play-state:paused; }
+  @keyframes drift{ to{ transform:translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce){ .brand-row{ flex-wrap:wrap; width:auto; animation:none; } .brand-row [aria-hidden]{ display:none; } }
 
   .side{ margin-top:var(--gap); }
   .side-card{ background:var(--white); }
@@ -749,7 +755,13 @@
         <li><b>Oprava</b></li>
         <li><b>Klid</b></li>
       </ol>
-      <p class="brands rv"><b>Opravujeme všechny značky:</b> Albixon, Jacuzzi, Hot&nbsp;Spring, Caldera&nbsp;Spas, Wellis, Viskan, Canadian&nbsp;Spa, Balboa, Gecko.</p>
+      <p class="brands-note rv">Opravujeme všechny značky</p>
+      <div class="brands rv">
+        <div class="brand-row">
+          <span>Albixon</span><span>Jacuzzi</span><span>Hot&nbsp;Spring</span><span>Caldera&nbsp;Spas</span><span>Wellis</span><span>Viskan</span><span>Canadian&nbsp;Spa</span><span>Balboa</span><span>Gecko</span>
+          <span aria-hidden="true">Albixon</span><span aria-hidden="true">Jacuzzi</span><span aria-hidden="true">Hot&nbsp;Spring</span><span aria-hidden="true">Caldera&nbsp;Spas</span><span aria-hidden="true">Wellis</span><span aria-hidden="true">Viskan</span><span aria-hidden="true">Canadian&nbsp;Spa</span><span aria-hidden="true">Balboa</span><span aria-hidden="true">Gecko</span>
+        </div>
+      </div>
     </div>
   </section>
 
