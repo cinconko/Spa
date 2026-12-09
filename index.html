@@ -118,6 +118,8 @@
   .seg button[aria-selected="true"]{ color:var(--white); }
   .season-ctl{ display:flex; align-items:center; gap:16px 24px; flex-wrap:wrap; margin-top:clamp(28px,3vw,40px); }
   .when{ font-weight:700; }
+  .season-price{ color:var(--mute); }
+  .season-price b{ color:var(--ink); font-size:clamp(2.2rem,3.6vw,3rem); line-height:1.1; letter-spacing:-0.03em; }
 
   /* Area map */
   .season-grid{ display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr); gap:clamp(28px,5vw,72px); margin-top:var(--gap); align-items:start; }
@@ -674,6 +676,10 @@
             <button type="button" role="tab" id="tab-podzim" aria-selected="true" aria-controls="season-panel" data-key="podzim">Zazimování</button>
           </div>
           </div>
+          <div class="season-price">
+            <p><b class="num" id="seasonPrice" data-p="spa">4&nbsp;000&nbsp;Kč</b> <span id="seasonVat">bez DPH</span></p>
+            <p id="seasonNote">Bazén (+ doprava) i vířivka (vč. chemie)</p>
+          </div>
           <p class="when" id="when">Ideálně září až listopad</p>
           <a class="pill pill-black" href="#kontakt" id="seasonCta" data-service="Zazimování nebo odzimování"><span id="seasonCtaT">Objednat zazimování</span></a>
         </div>
@@ -942,6 +948,7 @@
       if(v !== undefined) e.textContent = money(v);
     });
     document.getElementById('vatLabel').textContent = withVat ? 'Včetně DPH' : 'Bez DPH';
+    document.getElementById('seasonVat').textContent = withVat ? 'včetně DPH' : 'bez DPH';
     vatBtn.setAttribute('aria-checked', String(withVat));
     refreshArea();
   }
@@ -1093,12 +1100,12 @@
 
   // ---------- Season tabs: matching steps in the diagram ----------
   var season = {
-    podzim: { when:'Ideálně září až listopad', cta:'Objednat zazimování', frost:1, items:[
+    podzim: { when:'Ideálně září až listopad', cta:'Objednat zazimování', price:'spa', note:'Bazén (+ doprava) i vířivka (vč. chemie)', frost:1, items:[
       { t:'Vysušíme potrubí', parts:['pipes'], disp:'VYP' },
       { t:'Ochráníme čerpadla', parts:['pump'], disp:'VYP' },
       { t:'Ošetříme filtraci', parts:['filter'], disp:'VYP' },
       { t:'Zkontrolujeme těsnost', parts:['pipes'], disp:'VYP' } ] },
-    jaro: { when:'Ideálně březen až květen', cta:'Objednat odzimování', frost:0, items:[
+    jaro: { when:'Ideálně březen až květen', cta:'Objednat odzimování', price:'spaOff', note:'Bazén i vířivka (vč. chemie)', frost:0, items:[
       { t:'Napustíme a odvzdušníme', parts:['tub','pipes'], flow:true, disp:'ZAP' },
       { t:'Spustíme čerpadla a ohřev', parts:['pump','heater'], flow:true, steam:true, disp:'38 °C' },
       { t:'Zkontrolujeme těsnost', parts:['pipes'], flow:true, disp:'38 °C' },
@@ -1111,6 +1118,8 @@
     seasonRig.load(s.items, key === 'podzim');
     document.getElementById('when').textContent = s.when;
     document.getElementById('seasonCtaT').textContent = s.cta;
+    document.getElementById('seasonNote').textContent = s.note;
+    var price = document.getElementById('seasonPrice'); price.dataset.p = s.price; price.textContent = money(FIXED[s.price]);
     frostTarget = s.frost; if(reduce){ frost = frostTarget; }
     tabs.forEach(function(t, i){
       var on = t.dataset.key === key; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
