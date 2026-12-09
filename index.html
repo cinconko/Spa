@@ -113,8 +113,6 @@
   .seg button[aria-selected="true"]{ color:var(--white); }
   .season-ctl{ display:flex; align-items:center; gap:16px 24px; flex-wrap:wrap; margin-top:clamp(28px,3vw,40px); }
   .when{ font-weight:700; }
-  .season-price{ color:var(--mute); }
-  .season-price b{ color:var(--ink); font-size:clamp(2.2rem,3.6vw,3rem); line-height:1.1; letter-spacing:-0.03em; }
 
   /* Area map */
   .season-grid{ display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr); gap:clamp(28px,5vw,72px); margin-top:var(--gap); align-items:start; }
@@ -481,11 +479,11 @@
   .rates small{ display:block; color:var(--mute); font-size:.9rem; }
   .rates .amt{ flex:none; text-align:right; color:var(--mute); font-size:.9rem; white-space:nowrap; }
   .rates .amt small{ margin-top:2px; }
-  .rates b, .rates .amt small span, .season-gross{ color:var(--ink); }
-  .rates .amt small span, .season-gross{ font-weight:700; }
-  .season-gross{ font-size:1.25rem; }
+  .rates b, .rates .amt small span{ color:var(--ink); }
+  .rates .amt small span{ font-weight:700; }
   .rates b{ font-size:1.35rem; letter-spacing:-0.02em; white-space:nowrap; }
   .map-link{ margin-top:20px; }
+  .season-price{ width:100%; max-width:420px; }
 
   /* Brand names drift past; the second, hidden-from-readers copy makes the loop seamless */
   .brands{ overflow:hidden; margin-top:var(--gap); padding-block:22px; border-block:1px solid var(--line); -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
@@ -653,8 +651,8 @@
         <div class="rv">
           <h3>Zazimování a odzimování</h3>
           <ul class="rates num">
-            <li><span>Zazimování bazénu<small>+ doprava</small></span><span class="amt"><b data-p="pool">4&nbsp;000&nbsp;Kč</b> bez DPH<small><span data-g="pool">4&nbsp;840&nbsp;Kč</span> s DPH</small></span></li>
-            <li><span>Odzimování bazénu</span><span class="amt"><b data-p="poolOff">4&nbsp;000&nbsp;Kč</b> bez DPH<small><span data-g="poolOff">4&nbsp;840&nbsp;Kč</span> s DPH</small></span></li>
+            <li><span>Zazimování bazénu<small>+ doprava</small></span><span class="amt"><b data-p="pool">4&nbsp;500&nbsp;Kč</b> bez DPH<small><span data-g="pool">5&nbsp;445&nbsp;Kč</span> s DPH</small></span></li>
+            <li><span>Odzimování bazénu</span><span class="amt"><b data-p="poolOff">4&nbsp;500&nbsp;Kč</b> bez DPH<small><span data-g="poolOff">5&nbsp;445&nbsp;Kč</span> s DPH</small></span></li>
             <li><span>Zazimování vířivky<small>vč. chemie</small></span><span class="amt"><b data-p="spa">4&nbsp;000&nbsp;Kč</b> bez DPH<small><span data-g="spa">4&nbsp;840&nbsp;Kč</span> s DPH</small></span></li>
             <li><span>Odzimování vířivky<small>vč. chemie</small></span><span class="amt"><b data-p="spaOff">4&nbsp;000&nbsp;Kč</b> bez DPH<small><span data-g="spaOff">4&nbsp;840&nbsp;Kč</span> s DPH</small></span></li>
           </ul>
@@ -679,11 +677,10 @@
             <button type="button" role="tab" id="tab-podzim" aria-selected="true" aria-controls="season-panel" data-key="podzim">Zazimování</button>
           </div>
           </div>
-          <div class="season-price">
-            <p><b class="num" id="seasonPrice" data-p="spa">4&nbsp;000&nbsp;Kč</b> bez DPH</p>
-            <p><span class="season-gross num" id="seasonGross" data-g="spa">4&nbsp;840&nbsp;Kč</span> s DPH</p>
-            <p id="seasonNote">Bazén (+ doprava) i vířivka (vč. chemie)</p>
-          </div>
+          <ul class="rates num season-price">
+            <li><span>Vířivka<small>vč. chemie</small></span><span class="amt"><b id="spaNet" data-p="spa">4&nbsp;000&nbsp;Kč</b> bez DPH<small><span id="spaGross" data-g="spa">4&nbsp;840&nbsp;Kč</span> s DPH</small></span></li>
+            <li><span>Bazén<small id="poolNote">+ doprava</small></span><span class="amt"><b id="poolNet" data-p="pool">4&nbsp;500&nbsp;Kč</b> bez DPH<small><span id="poolGross" data-g="pool">5&nbsp;445&nbsp;Kč</span> s DPH</small></span></li>
+          </ul>
           <p class="when" id="when">Ideálně září až listopad</p>
           <a class="pill pill-black" href="#kontakt" id="seasonCta" data-service="Zazimování nebo odzimování"><span id="seasonCtaT">Objednat zazimování</span></a>
         </div>
@@ -947,7 +944,7 @@
   var CZK2 = new Intl.NumberFormat('cs-CZ', { style:'currency', currency:'CZK', minimumFractionDigits:2 });
   var VAT = 1.21;
   var RATE = { trip:500, hour1:1500, hourN:560, km:15, freeKm:25 };   // bez DPH; freeKm = 25 km tam a zpět
-  var FIXED = { pool:4000, poolOff:4000, spa:4000, spaOff:4000 };     // bez DPH
+  var FIXED = { pool:4500, poolOff:4500, spa:4000, spaOff:4000 };     // bez DPH
   function net(n){ return CZK.format(Math.round(n)); }
   function gross(n){ return n < 100 ? CZK2.format(n*VAT) : CZK.format(Math.round(n*VAT)); }   // small per-km rate keeps its haléře
   function renderPrices(){
@@ -1102,12 +1099,12 @@
 
   // ---------- Season tabs: matching steps in the diagram ----------
   var season = {
-    podzim: { when:'Ideálně září až listopad', cta:'Objednat zazimování', price:'spa', note:'Bazén (+ doprava) i vířivka (vč. chemie)', frost:1, items:[
+    podzim: { when:'Ideálně září až listopad', cta:'Objednat zazimování', spa:'spa', pool:'pool', poolNote:'+ doprava', frost:1, items:[
       { t:'Vysušíme potrubí', parts:['pipes'], disp:'VYP' },
       { t:'Ochráníme čerpadla', parts:['pump'], disp:'VYP' },
       { t:'Ošetříme filtraci', parts:['filter'], disp:'VYP' },
       { t:'Zkontrolujeme těsnost', parts:['pipes'], disp:'VYP' } ] },
-    jaro: { when:'Ideálně březen až květen', cta:'Objednat odzimování', price:'spaOff', note:'Bazén i vířivka (vč. chemie)', frost:0, items:[
+    jaro: { when:'Ideálně březen až květen', cta:'Objednat odzimování', spa:'spaOff', pool:'poolOff', poolNote:'', frost:0, items:[
       { t:'Napustíme a odvzdušníme', parts:['tub','pipes'], flow:true, disp:'ZAP' },
       { t:'Spustíme čerpadla a ohřev', parts:['pump','heater'], flow:true, steam:true, disp:'38 °C' },
       { t:'Zkontrolujeme těsnost', parts:['pipes'], flow:true, disp:'38 °C' },
@@ -1120,8 +1117,9 @@
     seasonRig.load(s.items, key === 'podzim');
     document.getElementById('when').textContent = s.when;
     document.getElementById('seasonCtaT').textContent = s.cta;
-    document.getElementById('seasonNote').textContent = s.note;
-    document.getElementById('seasonPrice').dataset.p = s.price; document.getElementById('seasonGross').dataset.g = s.price; renderPrices();
+    document.getElementById('poolNote').textContent = s.poolNote;
+    ['spa', 'pool'].forEach(function(k){ document.getElementById(k + 'Net').dataset.p = s[k]; document.getElementById(k + 'Gross').dataset.g = s[k]; });
+    renderPrices();
     frostTarget = s.frost; if(reduce){ frost = frostTarget; }
     tabs.forEach(function(t, i){
       var on = t.dataset.key === key; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
