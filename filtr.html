@@ -11,17 +11,15 @@
   *{ box-sizing:border-box; }
   body{ margin:0; background:var(--paper); color:var(--ink); font:400 1rem/1.55 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif; }
   img{ max-width:100%; display:block; }
-  .wrap{ max-width:1100px; margin:0 auto; padding:0 var(--pad); }
+  .wrap{ max-width:1280px; margin:0 auto; padding:0 var(--pad); }
   header{ border-bottom:1px solid var(--line); background:var(--paper); position:sticky; top:0; z-index:5; }
   .top{ display:flex; justify-content:space-between; align-items:center; min-height:68px; gap:16px; }
   .logo{ display:flex; align-items:center; gap:10px; font-weight:800; text-transform:uppercase; color:var(--ink); text-decoration:none; }
   .logo i{ width:20px; height:20px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff, var(--aqua) 60%, var(--aqua-d)); }
-  .back{ color:var(--ink); font-weight:700; font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; }
-  .pill{ display:inline-flex; align-items:center; gap:12px; min-height:48px; padding:0 22px; border-radius:999px; font-weight:700;font-size:.85rem;line-height:1; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; background:var(--ink); color:var(--white); }
+  .back{ color:var(--ink); font-weight:700; font-size:.95rem; text-decoration:none; }
+  .pill{ display:inline-flex; align-items:center; gap:12px; min-height:48px; padding:0 22px; border-radius:999px; font-weight:700;font-size:1rem;line-height:1; text-decoration:none; background:var(--ink); color:var(--white); }
   .pill-line{ background:transparent; color:var(--ink); border:1px solid var(--ink); }
-  h1{ font-size:clamp(2.6rem,7vw,5.2rem); line-height:.94; letter-spacing:-0.045em; text-transform:uppercase; margin:clamp(40px,6vw,72px) 0 16px; }
-  h1 span{ display:block; }
-  h1 .i1{ padding-left:1.1em; }
+  h1{ font-size:clamp(2.2rem,5vw,3.6rem); line-height:1.1; letter-spacing:-0.03em; margin:clamp(40px,5vw,64px) 0 16px; }
   .lead{ font-size:clamp(1.05rem,1.4vw,1.25rem); color:var(--mute); max-width:52ch; }
   .grid{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(24px,5vw,64px); align-items:start; margin-top:clamp(32px,5vw,56px); }
   .grid img{ width:100%; border-radius:var(--r); }
@@ -30,18 +28,18 @@
   ul{ padding-left:20px; color:var(--mute); margin:12px 0 0; }
   li{ margin-bottom:8px; }
   .cta{ margin-top:28px; background:var(--paper-2); border-radius:var(--r); padding:clamp(24px,4vw,40px); }
-  .cta h2{ font-size:1.5rem; margin:0 0 8px; text-transform:uppercase; letter-spacing:-0.02em; }
+  .cta h2{ font-size:1.5rem; margin:0 0 8px; letter-spacing:-0.02em; }
   .cta p{ margin:0 0 20px; color:var(--mute); }
   .cta{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:clamp(24px,5vw,64px); align-items:start; margin-top:clamp(40px,6vw,72px); scroll-margin-top:88px; }
   .cta .order-l p + p{ margin-top:-8px; }
   .form{ display:grid; gap:18px; }
   .row2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
   .field{ display:grid; gap:8px; min-width:0; }
-  .field label{ font-weight:700; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; }
+  .field label{ font-weight:700; font-size:.9rem; }
   .field input{ width:100%; min-width:0; padding:14px 16px; border:1px solid var(--line); border-radius:14px; background:var(--white); color:var(--ink); font:inherit; }
   .field input:focus-visible{ outline:2px solid var(--aqua-d); outline-offset:1px; }
   .field input[type=file]{ padding:10px 12px; }
-  .field input::file-selector-button{ margin-right:12px; min-height:36px; padding:0 14px; border:0; border-radius:999px; background:var(--ink); color:var(--white); font-family:inherit; font-weight:700; font-size:.8rem; cursor:pointer; }
+  .field input::file-selector-button{ margin-right:12px; min-height:36px; padding:0 14px; border:0; border-radius:999px; background:var(--ink); color:var(--white); font-family:inherit; font-weight:700; font-size:.9rem; cursor:pointer; }
   .field small{ color:var(--mute); }
   .preview{ width:140px; aspect-ratio:1; object-fit:cover; border-radius:14px; }
   .consent{ display:flex; gap:12px; align-items:flex-start; color:var(--mute); }
@@ -67,7 +65,7 @@
 </header>
 
 <main class="wrap">
-  <h1><span>Náš</span><span class="i1">filtr</span></h1>
+  <h1>Náš filtr</h1>
   <p class="lead">Filtr, který drží vodu čistou déle a šetří čerpadlo i ohřev. Pro vířivky a bazény, které servisujeme. Pošlete nám typ vířivky, rozměry a fotku filtru a my se ozveme s cenou.</p>
 
   <div class="grid">
@@ -80,14 +78,14 @@
       </div>
     </div>
     <div>
-      <h2 style="font-size:1.2rem;text-transform:uppercase;letter-spacing:-0.01em;margin:0">Co filtr umí</h2>
+      <h2 style="font-size:1.2rem;letter-spacing:-0.01em;margin:0">Co filtr umí</h2>
       <ul>
         <li>Zachytí jemné nečistoty a zvyšuje průtok vody.</li>
         <li>Snižuje práci čerpadla a prodlužuje jeho životnost.</li>
         <li>Méně chemie a čistší voda po celou sezónu.</li>
         <li>Vhodný pro vířivky a bazény podle průměru připojení.</li>
       </ul>
-      <h2 style="font-size:1.2rem;text-transform:uppercase;letter-spacing:-0.01em;margin:28px 0 0">Jak to funguje</h2>
+      <h2 style="font-size:1.2rem;letter-spacing:-0.01em;margin:28px 0 0">Jak to funguje</h2>
       <ul>
         <li>Vyplníte formulář: typ vířivky, rozměry a fotka filtru.</li>
         <li>Ověříme správný typ a řekneme cenu.</li>

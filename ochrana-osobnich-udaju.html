@@ -11,18 +11,16 @@
   :root{ --ink:#1b2a33; --paper:#ffffff; --paper-2:#f0f6f8; --mute:#5d6b72; --line:rgba(27,42,51,0.14); --aqua:#4fb8d9; --aqua-d:#2a8fb0; --r:18px; --pad:clamp(16px,4vw,56px); color-scheme:light; }
   *{ box-sizing:border-box; }
   body{ margin:0; background:var(--paper); color:var(--ink); font:400 1rem/1.6 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif; }
-  .wrap{ max-width:1100px; margin:0 auto; padding:0 var(--pad); }
+  .wrap{ max-width:1280px; margin:0 auto; padding:0 var(--pad); }
   header{ border-bottom:1px solid var(--line); background:var(--paper); position:sticky; top:0; z-index:5; }
   .top{ display:flex; justify-content:space-between; align-items:center; min-height:68px; gap:16px; }
   .logo{ display:flex; align-items:center; gap:10px; font-weight:800; text-transform:uppercase; color:var(--ink); text-decoration:none; }
   .logo i{ width:20px; height:20px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff, var(--aqua) 60%, var(--aqua-d)); }
-  .back{ color:var(--ink); font-weight:700; font-size:.85rem; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; }
-  h1{ font-size:clamp(2.2rem,6vw,4.4rem); line-height:.94; letter-spacing:-0.045em; text-transform:uppercase; margin:clamp(40px,6vw,72px) 0 16px; }
-  h1 span{ display:block; }
-  h1 .i1{ padding-left:1.1em; }
+  .back{ color:var(--ink); font-weight:700; font-size:.95rem; text-decoration:none; }
+  h1{ font-size:clamp(2.2rem,5vw,3.6rem); line-height:1.1; letter-spacing:-0.03em; margin:clamp(40px,5vw,64px) 0 16px; }
   .lead{ font-size:clamp(1.05rem,1.4vw,1.2rem); color:var(--mute); max-width:60ch; }
   .doc{ max-width:72ch; }
-  .doc h2{ font-size:1.15rem; text-transform:uppercase; letter-spacing:-0.01em; margin:40px 0 8px; }
+  .doc h2{ font-size:1.15rem; letter-spacing:-0.01em; margin:40px 0 8px; }
   .doc p, .doc li{ color:var(--mute); }
   .doc ul{ padding-left:20px; margin:8px 0 0; }
   .doc li{ margin-bottom:6px; }
@@ -42,7 +40,7 @@
 </header>
 
 <main class="wrap">
-  <h1><span>Ochrana</span><span class="i1">osobních údajů</span></h1>
+  <h1>Ochrana osobních údajů</h1>
   <p class="lead">Jak nakládáme s údaji, které nám pošlete přes poptávkový formulář, e-mailem nebo po telefonu.</p>
 
   <div class="doc">
