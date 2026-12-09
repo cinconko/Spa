@@ -356,14 +356,6 @@
     .neglect article:nth-last-child(2)::after{ background:linear-gradient(180deg,var(--aqua),var(--ink)); }
   }
   /* Floating filter teaser (bottom right) */
-  .promo{ position:fixed; right:16px; bottom:16px; z-index:70; width:min(360px,calc(100vw - 32px)); background:var(--white); color:var(--ink); border-radius:var(--r); box-shadow:0 18px 50px rgba(27,42,51,.22); border:1px solid var(--line); overflow:hidden; transform:translateY(130%); opacity:0; transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s; }
-  .promo.on{ transform:none; opacity:1; }
-  .promo img{ width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; display:block; }
-  .promo-b{ padding:18px 18px 20px; }
-  .promo-b b{ display:block; font-size:1.1rem; margin-bottom:6px; }
-  .promo-b p{ margin:0 0 14px; color:var(--mute); font-size:.95rem; }
-  .promo-x{ position:absolute; top:8px; right:8px; width:34px; height:34px; border-radius:50%; border:0; background:var(--white); color:var(--ink); cursor:pointer; font-size:1.2rem; line-height:1; }
-  .promo .pill{ background:var(--ink); color:var(--white); border-color:var(--ink); }
   /* Map on light paper */
   .map{ background:var(--white); border-color:var(--line); }
   .m-cz{ fill:var(--land); stroke:var(--land-line); stroke-width:1.6; stroke-linejoin:round; }
@@ -417,26 +409,16 @@
   }
 
   /* ---- Filter teaser: sheet on phones, collapses to a pill instead of covering content ---- */
-  .promo{ touch-action:pan-x; }
-  .promo.dragging{ transition:none; }
-  .promo.away{ transform:translateY(calc(100% + 24px)); opacity:0; pointer-events:none; }
   .promo-pill{ position:fixed; right:16px; bottom:16px; z-index:69; display:inline-flex; align-items:center; gap:10px; min-height:48px; padding:0 18px 0 8px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.86); -webkit-backdrop-filter:blur(20px) saturate(180%); backdrop-filter:blur(20px) saturate(180%); color:var(--ink); font:600 .95rem var(--font); box-shadow:0 8px 24px rgba(27,42,51,.18); cursor:pointer; transform:scale(.6); opacity:0; pointer-events:none; transform-origin:100% 100%; transition:transform .35s cubic-bezier(.2,.8,.2,1), opacity .25s; }
   .promo-pill img{ width:32px; height:32px; border-radius:50%; object-fit:cover; }
   .promo-pill.on{ transform:none; opacity:1; pointer-events:auto; }
   .promo-pill:active{ transform:scale(.96); transition-duration:.1s; }
-  .promo .pill:active, .pill:active{ transform:scale(.97); }
+  .pill:active{ transform:scale(.97); }
   @media (max-width:600px){
-    .promo{ right:8px; left:8px; bottom:8px; width:auto; display:grid; grid-template-columns:96px minmax(0,1fr); align-items:stretch; padding-bottom:env(safe-area-inset-bottom); }
-    .promo::before{ content:""; position:absolute; top:6px; left:50%; width:36px; height:4px; margin-left:-18px; border-radius:2px; background:rgba(27,42,51,.2); }
-    .promo img{ aspect-ratio:auto; height:100%; min-height:132px; }
-    .promo-b{ padding:16px 44px 14px 14px; }
-    .promo-b b{ font-size:1rem; margin-bottom:4px; }
-    .promo-b p{ font-size:.9rem; margin-bottom:10px; line-height:1.4; }
-    .promo .pill{ min-height:40px; padding:0 6px 0 14px; font-size:.72rem; gap:8px; }
     .promo-pill{ right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); }
   }
   @media (prefers-reduced-motion: reduce){
-    .promo, .promo-pill{ transition:opacity .2s ease; transform:none !important; }
+    .promo-pill{ transition:opacity .2s ease; transform:none !important; }
   }
   .map-legend-rig{ font-size:.9rem; color:var(--mute); }
   .area-note{ margin-top:12px; color:var(--mute); font-size:.9rem; }
@@ -523,6 +505,25 @@
   .season-bg{ position:absolute; inset:0; width:100%; height:100%; display:block; }
   #sezona .wrap{ position:relative; z-index:1; }
   @media (prefers-reduced-motion: reduce){ .sec::before{ animation:none; } }
+  /* ---- Filter offer: large window, opens by itself on the first visit only ---- */
+  .offer{ width:min(980px,calc(100vw - 32px)); max-width:none; max-height:calc(100dvh - 32px); padding:0; border:0; border-radius:28px; overflow:hidden; background:var(--white); color:var(--ink); box-shadow:0 40px 120px rgba(10,25,35,.45); }
+  .offer[open]{ display:grid; grid-template-columns:1fr 1fr; animation:offerIn .5s cubic-bezier(.2,.8,.2,1); }
+  .offer::backdrop{ background:rgba(15,28,36,.62); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  .offer:focus{ outline:none; }
+  @keyframes offerIn{ from{ opacity:0; transform:translateY(28px) scale(.97); } }
+  .offer img{ width:100%; height:100%; min-height:0; max-height:min(680px,calc(100dvh - 32px)); object-fit:cover; }
+  .offer-b{ align-self:center; padding:clamp(24px,4vw,52px); }
+  .offer h2{ font-size:clamp(2rem,4vw,3.2rem); font-weight:800; line-height:1.08; letter-spacing:-0.03em; }
+  .offer-b p{ margin-top:14px; color:var(--mute); font-size:1.1rem; }
+  .offer-act{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+  .offer-x{ position:absolute; top:14px; right:14px; z-index:1; width:44px; height:44px; border:0; border-radius:50%; background:var(--paper-2); color:var(--ink); font:600 1.5rem/1 var(--font); cursor:pointer; }
+  .offer-x:hover{ background:#dfeaee; }
+  @media (max-width:700px){
+    .offer[open]{ grid-template-columns:1fr; overflow-y:auto; }
+    .offer img{ height:46dvh; object-position:50% 30%; }
+    .offer-act .pill{ flex:1 1 auto; justify-content:center; }
+  }
+  @media (prefers-reduced-motion: reduce){ .offer[open]{ animation:none; } }
 </style>
 </head>
 <body>
@@ -877,15 +878,18 @@
     </div>
   </section>
 
-<aside class="promo" id="promo" aria-label="Náš filtr" hidden>
-  <button class="promo-x" type="button" id="promoX" aria-label="Zavřít nabídku">×</button>
-  <img src="img/filtr-siroka.jpg" alt="Náš filtr" width="1200" height="750">
-  <div class="promo-b">
-    <b>Kupte si náš filtr</b>
-    <p>Čistší voda déle, šetří čerpadlo.</p>
-    <a class="pill pill-black" href="filtr.html">Více info / Objednat si</a>
+<dialog class="offer" id="offer" aria-labelledby="offer-h" tabindex="-1">
+  <button class="offer-x" type="button" id="offerX" aria-label="Zavřít nabídku">×</button>
+  <img src="img/filtr-1.jpg" alt="Modrý válcový filtr s filtračními kuličkami" width="1050" height="1400" loading="lazy">
+  <div class="offer-b">
+    <h2 id="offer-h">Kupte si náš filtr</h2>
+    <p>Čistší voda déle, šetří čerpadlo. Pro vířivky i bazény.</p>
+    <div class="offer-act">
+      <a class="pill pill-black" href="filtr.html">Chci filtr</a>
+      <button class="pill pill-line" type="button" id="offerNo">Teď ne</button>
+    </div>
   </div>
-</aside>
+</dialog>
 <button class="promo-pill" id="promoPill" type="button" aria-label="Zobrazit nabídku filtru"><img src="img/filtr-siroka.jpg" alt="" width="32" height="32">Náš filtr</button>
 
 </main>
@@ -1268,53 +1272,36 @@
   });
   selectPlace('Praha', 50.0755, 14.4378, townEls[0]);
 
-  // ---------- Filter teaser ----------
-  // Starts as a small pill once the hero is scrolled past; a tap opens the card. Closing (×, or a downward swipe on phones) collapses it to a
-  // small pill in the same corner; the pill reopens it. Hidden over the contact form, the filter card and the footer.
-  var promo = document.getElementById('promo'), promoX = document.getElementById('promoX'), pill = document.getElementById('promoPill');
-  var collapsed = true, covered = new Set();
-  promo.hidden = false;
-  function promoState(){
-    var past = window.scrollY > window.innerHeight * 0.7, show = past && !covered.size;
-    promo.classList.toggle('on', show && !collapsed);
-    promo.classList.toggle('away', collapsed || !show);
-    pill.classList.toggle('on', show && collapsed);
-    promo.setAttribute('aria-hidden', String(!(show && !collapsed)));
-    promo.inert = !(show && !collapsed);
-  }
-  function collapse(){ collapsed = true; promo.style.transform = ''; promoState(); }
-  promoX.addEventListener('click', collapse);
-  pill.addEventListener('click', function(){ collapsed = false; promoState(); });
-  window.addEventListener('scroll', promoState, { passive:true });
+  // ---------- Filter offer ----------
+  // The window opens by itself once, on the first visit. Later the corner pill opens it; the pill hides
+  // at the top of the page and over the contact form, the filter card and the footer.
+  var offer = document.getElementById('offer'), pill = document.getElementById('promoPill'), covered = new Set();
+  function openOffer(){ if(offer.showModal && !document.querySelector('dialog[open]')){ offer.showModal(); offer.focus(); return true; } return false; }
+  function closeOffer(){ offer.close(); }
+  document.getElementById('offerX').addEventListener('click', closeOffer);
+  document.getElementById('offerNo').addEventListener('click', closeOffer);
+  offer.addEventListener('click', function(e){ if(e.target === offer) closeOffer(); });   // click outside the window
+  pill.addEventListener('click', openOffer);
+  function pillState(){ pill.classList.toggle('on', window.scrollY > window.innerHeight * 0.7 && !covered.size); }
+  window.addEventListener('scroll', pillState, { passive:true });
   if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(es){
       es.forEach(function(e){ covered[e.isIntersecting ? 'add' : 'delete'](e.target); });
-      promoState();
+      pillState();
     }, { threshold:0.15 });
     ['kontakt', 'jinak', 'paticka'].forEach(function(id){ io.observe(document.getElementById(id)); });
   }
-  promoState();
-  // Swipe down to dismiss: tracks the finger 1:1, resists upward drags, and decides by distance or flick speed.
-  var drag = null;
-  promo.addEventListener('pointerdown', function(e){
-    if(e.pointerType === 'mouse' || e.target.closest('a,button')) return;
-    drag = { y:e.clientY, t:e.timeStamp, lastY:e.clientY, lastT:e.timeStamp, v:0 };
-    promo.setPointerCapture(e.pointerId); promo.classList.add('dragging');
-  });
-  promo.addEventListener('pointermove', function(e){
-    if(!drag) return;
-    var dy = e.clientY - drag.y, dt = Math.max(1, e.timeStamp - drag.lastT);
-    drag.v = (e.clientY - drag.lastY) / dt; drag.lastY = e.clientY; drag.lastT = e.timeStamp;
-    var off = dy > 0 ? dy : -(Math.abs(dy) * 60) / (60 + Math.abs(dy)); // rubber-band upward
-    promo.style.transform = 'translateY(' + off.toFixed(1) + 'px)';
-  });
-  function endDrag(){
-    if(!drag) return;
-    var dy = drag.lastY - drag.y, fling = drag.v > 0.5;
-    promo.classList.remove('dragging'); drag = null;
-    if(dy > 60 || fling){ collapse(); } else { promo.style.transform = ''; }
-  }
-  promo.addEventListener('pointerup', endDrag); promo.addEventListener('pointercancel', endDrag);
+  pillState();
+  // Remembered only in the visitor's own browser. If storage is blocked, stay quiet rather than open on every visit.
+  try{
+    if(!localStorage.getItem('filtr-videno')){
+      localStorage.setItem('filtr-test', '1'); localStorage.removeItem('filtr-test');
+      setTimeout(function(){
+        if(document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;   // never interrupt typing
+        if(openOffer()) localStorage.setItem('filtr-videno', '1');
+      }, 1200);
+    }
+  }catch(e){}
 
   // ---------- Gallery ----------
   var works = [
