@@ -504,6 +504,10 @@
   .m-line{ fill:none; stroke-width:2.5; stroke-linecap:round; stroke-dasharray:2 10; }
   .m-ripple{ display:none; }
   .neglect article:last-child h3{ font-size:1.2rem; }
+  .ba{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(10px,1.6vw,20px); margin-top:var(--gap); }
+  .ba figure{ margin:0; }
+  .ba img{ width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r); }
+  .ba figcaption{ margin-top:10px; font-weight:700; }
   /* ---- Water: each section's top edge is a slow wave in the colour of the section above ---- */
   .sec{ position:relative; }
   .sec::before{ content:""; position:absolute; left:0; right:0; top:0; height:40px; pointer-events:none;
@@ -698,6 +702,10 @@
       </div>
       <div class="sec-intro rv">
         <p class="lead">Zanedbání se sčítá. Proto servis dvakrát ročně.</p>
+      </div>
+      <div class="ba rv">
+        <figure><img src="img/pred.jpg" alt="Bazén plný řas a kalné zelené vody" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Před čištěním</figcaption></figure>
+        <figure><img src="img/po.jpg" alt="Tentýž bazén s čistým modrým dnem" width="1200" height="900" loading="lazy" decoding="async"><figcaption>Po vyčištění</figcaption></figure>
       </div>
       <div class="neglect">
         <svg class="neglect-chart" viewBox="0 0 600 190" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ngA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4fb8d9"/><stop offset="1" stop-color="#1b2a33"/></linearGradient><linearGradient id="ngF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a33" stop-opacity=".16"/><stop offset="1" stop-color="#4fb8d9" stop-opacity="0"/></linearGradient></defs><path d="M0 176 C16.7 174.3 66.7 171.0 100 166 C133.3 161.0 166.7 155.3 200 146 C233.3 136.7 266.7 124.0 300 110 C333.3 96.0 366.7 78.3 400 62 C433.3 45.7 466.7 21.7 500 12 C533.3 2.3 583.3 5.3 600 4 L600 190 L0 190Z" fill="url(#ngF)"/><line x1="0" y1="187" x2="600" y2="187" stroke="#2a8fb0" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M0 176 C16.7 174.3 66.7 171.0 100 166 C133.3 161.0 166.7 155.3 200 146 C233.3 136.7 266.7 124.0 300 110 C333.3 96.0 366.7 78.3 400 62 C433.3 45.7 466.7 21.7 500 12 C533.3 2.3 583.3 5.3 600 4" fill="none" stroke="url(#ngA)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
@@ -1320,21 +1328,30 @@
   var works = [
     ['bazen','IMG_3514','Bazén s přelivem'],
     ['virivka','IMG_0788','Obložená vířivka'],
-    ['bazen','IMG_2032','Krytý bazén'],
+    ['bazen','bily-bazen','Bílý bazén s dlažbou'],
     ['virivka','IMG_3042','Vířivka ve wellness'],
     ['bazen','IMG_7690','Venkovní bazén'],
     ['virivka','IMG_3180','Plavecká vířivka'],
+    ['bazen','IMG_8629','Bazén s kamennou terasou'],
+    ['technika','IMG_0114','Filtrace v šachtě'],
+    ['virivka','IMG_8230','Vířivka se schůdky'],
+    ['bazen','IMG_2032','Krytý bazén'],
+    ['technika','IMG_8223','Technologie vířivky'],
+    ['stavba','IMG_4190','Výkop pro bazén'],
+    ['stavba','IMG_4358-1','Výkop a základy'],
+    ['stavba','IMG_4368','Betonáž dna'],
+    ['stavba','IMG_3630','Stavba bazénu'],
+    ['stavba','IMG_4806','Přípojky k bazénu'],
     ['bazen','IMG_2165','Tvarový bazén'],
     ['virivka','IMG_0668','Rohová vířivá vana'],
     ['technika','IMG_10982','Strojovna bazénu'],
     ['bazen','IMG_6460','Bazén se žebříkem'],
     ['virivka','IMG_7226-1','Vířivka v interiéru'],
+    ['virivka','IMG_8805','Osazení vířivky'],
     ['technika','IMG_10822','Rozvody trysek'],
-    ['stavba','IMG_3630','Stavba bazénu'],
     ['bazen','IMG_0417','Zahradní bazén'],
     ['virivka','IMG_1597','Servis vířivky'],
     ['bazen','IMG_7144','Napuštěný bazén'],
-    ['stavba','IMG_4358-1','Výkop a základy'],
     ['technika','IMG_11113','Oprava trysek'],
     ['bazen','IMG_6864','Bazén na terase'],
     ['technika','IMG_7201','Výměna technologie']
