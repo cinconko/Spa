@@ -1,0 +1,63 @@
+name: Deploy to servisvirivychvan.cz
+
+# Every push to main that changes the site uploads it over encrypted FTP.
+# Needs the repository secrets FTP_SERVER, FTP_USER and FTP_PASSWORD.
+# .htaccess and the old WordPress files on the server are never touched.
+on:
+  push:
+    branches: [main]
+    paths: ['*.html', 'obce.js', 'img/**', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check that the FTP server is reachable
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        run: |
+          timeout 30 openssl s_client -starttls ftp -connect "$FTP_SERVER:21" -servername "$FTP_SERVER" </dev/null 2>/dev/null | grep -q 'BEGIN CERTIFICATE' \
+            || { echo "::error::The FTP server does not answer GitHub. Check the IP or country limits for FTP in WEDOS."; exit 1; }
+          echo "FTP server answers with encryption."
+
+      - name: Upload
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          [ -n "$FTP_PASSWORD" ] || { echo "::error::The FTP_PASSWORD secret is not set yet. Nothing was uploaded."; exit 1; }
+          url="ftp://$FTP_SERVER/domains/servisvirivychvan.cz"
+          images=$(cd img && ls | paste -sd, -)
+          # The login goes to curl through stdin, so it is not on the command line.
+          pw=${FTP_PASSWORD//\\/\\\\}; pw=${pw//\"/\\\"}
+          # The home page goes last, once everything it needs is in place.
+          printf 'user = "%s:%s"\n' "$FTP_USER" "$pw" | curl -sS -K - \
+            --ssl-reqd --fail-early --ftp-create-dirs --connect-timeout 30 \
+            -T "img/{$images}" "$url/img/" \
+            -T "{filtr.html,obce.js,ochrana-osobnich-udaju.html}" "$url/" \
+            -T index.html "$url/index.html"
+
+      - name: Check the live site
+        run: |
+          site=https://servisvirivychvan.cz
+          for f in index.html filtr.html obce.js ochrana-osobnich-udaju.html; do
+            curl -fsS --retry 3 -m 30 "$site/$f?v=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" | cmp - "$f"
+            echo "$f is live"
+          done
