@@ -102,11 +102,6 @@
   .b2b h3{ font-size:clamp(1.5rem,2.4vw,2.2rem); letter-spacing:-0.03em; line-height:1; }
   .b2b p{ color:var(--mute-d); margin-top:8px; max-width:52ch; }
 
-  .switch{ display:inline-flex; align-items:center; gap:10px; border:none; background:none; color:var(--mute-d); font:600 .95rem var(--font); cursor:pointer; padding:6px 0; }
-  .switch i{ position:relative; width:44px; height:26px; border-radius:999px; background:#333; transition:background-color .2s; }
-  .switch i::after{ content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:var(--white); transition:transform .25s cubic-bezier(.2,.8,.2,1); }
-  .switch[aria-checked="true"] i{ background:var(--aqua); }
-  .switch[aria-checked="true"] i::after{ transform:translateX(18px); }
   fieldset{ border:none; margin:0; padding:0; min-width:0; }
   legend{ padding:0; margin-bottom:12px; }
   .map-link{ display:inline-block; margin-top:6px; color:var(--mute-d); font-size:.95rem; }
@@ -484,6 +479,11 @@
   .rates li{ display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:76px; padding:12px 0; border-top:1px solid var(--line); font-size:1.05rem; }
   .rates li:last-child{ border-bottom:1px solid var(--line); }
   .rates small{ display:block; color:var(--mute); font-size:.9rem; }
+  .rates .amt{ flex:none; text-align:right; color:var(--mute); font-size:.9rem; white-space:nowrap; }
+  .rates .amt small{ margin-top:2px; }
+  .rates b, .rates .amt small span, .season-gross{ color:var(--ink); }
+  .rates .amt small span, .season-gross{ font-weight:700; }
+  .season-gross{ font-size:1.25rem; }
   .rates b{ font-size:1.35rem; letter-spacing:-0.02em; white-space:nowrap; }
   .map-link{ margin-top:20px; }
 
@@ -639,25 +639,24 @@
     <div class="wrap">
       <div class="sec-head rv">
         <h2 class="big">Ceník bez překvapení</h2>
-        <button class="switch" id="vat" type="button" role="switch" aria-checked="false"><i aria-hidden="true"></i><span id="vatLabel">Bez DPH</span></button>
       </div>
       <div class="price">
         <div class="rv">
           <h3>Výjezd a práce</h3>
           <ul class="rates num">
-            <li><span>Výjezd<small>Tam i zpět do 25 km</small></span><b data-p="trip">500&nbsp;Kč</b></li>
-            <li><span>Každý km navíc<small>Nad 25 km</small></span><b data-p="km">15&nbsp;Kč</b></li>
-            <li><span>První hodina práce</span><b data-p="hour1">1&nbsp;500&nbsp;Kč</b></li>
-            <li><span>Každá další hodina</span><b data-p="hourN">560&nbsp;Kč</b></li>
+            <li><span>Výjezd<small>Tam i zpět do 25 km</small></span><span class="amt"><b data-p="trip">500&nbsp;Kč</b> bez DPH<small><span data-g="trip">605&nbsp;Kč</span> s DPH</small></span></li>
+            <li><span>Každý km navíc<small>Nad 25 km</small></span><span class="amt"><b data-p="km">15&nbsp;Kč</b> bez DPH<small><span data-g="km">18,15&nbsp;Kč</span> s DPH</small></span></li>
+            <li><span>První hodina práce</span><span class="amt"><b data-p="hour1">1&nbsp;500&nbsp;Kč</b> bez DPH<small><span data-g="hour1">1&nbsp;815&nbsp;Kč</span> s DPH</small></span></li>
+            <li><span>Každá další hodina</span><span class="amt"><b data-p="hourN">560&nbsp;Kč</b> bez DPH<small><span data-g="hourN">678&nbsp;Kč</span> s DPH</small></span></li>
           </ul>
         </div>
         <div class="rv">
           <h3>Zazimování a odzimování</h3>
           <ul class="rates num">
-            <li><span>Zazimování bazénu<small>+ doprava</small></span><b data-p="pool">4&nbsp;000&nbsp;Kč</b></li>
-            <li><span>Odzimování bazénu</span><b data-p="poolOff">4&nbsp;000&nbsp;Kč</b></li>
-            <li><span>Zazimování vířivky<small>vč. chemie</small></span><b data-p="spa">4&nbsp;000&nbsp;Kč</b></li>
-            <li><span>Odzimování vířivky<small>vč. chemie</small></span><b data-p="spaOff">4&nbsp;000&nbsp;Kč</b></li>
+            <li><span>Zazimování bazénu<small>+ doprava</small></span><span class="amt"><b data-p="pool">4&nbsp;000&nbsp;Kč</b> bez DPH<small><span data-g="pool">4&nbsp;840&nbsp;Kč</span> s DPH</small></span></li>
+            <li><span>Odzimování bazénu</span><span class="amt"><b data-p="poolOff">4&nbsp;000&nbsp;Kč</b> bez DPH<small><span data-g="poolOff">4&nbsp;840&nbsp;Kč</span> s DPH</small></span></li>
+            <li><span>Zazimování vířivky<small>vč. chemie</small></span><span class="amt"><b data-p="spa">4&nbsp;000&nbsp;Kč</b> bez DPH<small><span data-g="spa">4&nbsp;840&nbsp;Kč</span> s DPH</small></span></li>
+            <li><span>Odzimování vířivky<small>vč. chemie</small></span><span class="amt"><b data-p="spaOff">4&nbsp;000&nbsp;Kč</b> bez DPH<small><span data-g="spaOff">4&nbsp;840&nbsp;Kč</span> s DPH</small></span></li>
           </ul>
         </div>
       </div>
@@ -681,7 +680,8 @@
           </div>
           </div>
           <div class="season-price">
-            <p><b class="num" id="seasonPrice" data-p="spa">4&nbsp;000&nbsp;Kč</b> <span id="seasonVat">bez DPH</span></p>
+            <p><b class="num" id="seasonPrice" data-p="spa">4&nbsp;000&nbsp;Kč</b> bez DPH</p>
+            <p><span class="season-gross num" id="seasonGross" data-g="spa">4&nbsp;840&nbsp;Kč</span> s DPH</p>
             <p id="seasonNote">Bazén (+ doprava) i vířivka (vč. chemie)</p>
           </div>
           <p class="when" id="when">Ideálně září až listopad</p>
@@ -738,16 +738,16 @@
           <div class="result" id="result" aria-live="polite">
             <div class="r-head"><b class="r-town" id="rTown">Praha</b><span class="chip" id="rChip">V paušálu</span></div>
             <span class="r-meta" id="rMeta">cca 17 km cesty</span>
-            <span class="r-price num" id="rPrice">605 Kč</span>
-            <span class="r-meta" id="rNote">výjezd, včetně DPH</span>
+            <span class="r-price num" id="rPrice">500 Kč</span>
+            <span class="r-meta" id="rNote">výjezd bez DPH, 605 Kč s DPH</span>
             <div class="r-actions">
               <a class="pill pill-white" href="#kontakt" id="rAsk">Poptat servis</a>
               <a class="pill pill-line" href="#cenik">Ceník</a>
             </div>
           </div>
           <div class="legend">
-            <span><i class="sw sw-in"></i>Do 25 km tam a zpět: paušál 500 Kč</span>
-            <span><i class="sw sw-out"></i>Dál: 15 Kč za každý km</span>
+            <span><i class="sw sw-in"></i>Do 25 km tam a zpět: paušál 500 Kč bez DPH (605 Kč s DPH)</span>
+            <span><i class="sw sw-out"></i>Dál: 15 Kč bez DPH (18,15 Kč s DPH) za každý km</span>
           </div>
         </div>
         <div class="map rv">
@@ -942,25 +942,19 @@
     rvEls.forEach(function(e){ rio.observe(e); });
   } else { rvEls.forEach(function(e){ e.classList.add('in'); }); }
 
-  // ---------- Prices (fixed rates, bez DPH by default) ----------
+  // ---------- Prices: always shown both without and with VAT ----------
   var CZK = new Intl.NumberFormat('cs-CZ', { style:'currency', currency:'CZK', maximumFractionDigits:0 });
-  var VAT = 1.21, withVat = false;
-  var RATE = { trip:500, hour1:1500, hourN:560, km:15, freeKm:25 };   // freeKm = 25 km tam a zpět
-  var FIXED = { pool:4000, poolOff:4000, spa:4000, spaOff:4000 };
-  function money(n){ return CZK.format(Math.round(withVat ? n*VAT : n)); }
-  var vatBtn = document.getElementById('vat');
+  var CZK2 = new Intl.NumberFormat('cs-CZ', { style:'currency', currency:'CZK', minimumFractionDigits:2 });
+  var VAT = 1.21;
+  var RATE = { trip:500, hour1:1500, hourN:560, km:15, freeKm:25 };   // bez DPH; freeKm = 25 km tam a zpět
+  var FIXED = { pool:4000, poolOff:4000, spa:4000, spaOff:4000 };     // bez DPH
+  function net(n){ return CZK.format(Math.round(n)); }
+  function gross(n){ return n < 100 ? CZK2.format(n*VAT) : CZK.format(Math.round(n*VAT)); }   // small per-km rate keeps its haléře
   function renderPrices(){
-    document.querySelectorAll('[data-p]').forEach(function(e){
-      var k = e.getAttribute('data-p'), v = RATE[k] !== undefined ? RATE[k] : FIXED[k];
-      if(k === 'trip-bd'){ e.textContent = money(RATE.trip) + (withVat ? ' s DPH' : ' bez DPH'); return; }
-      if(v !== undefined) e.textContent = money(v);
-    });
-    document.getElementById('vatLabel').textContent = withVat ? 'Včetně DPH' : 'Bez DPH';
-    document.getElementById('seasonVat').textContent = withVat ? 'včetně DPH' : 'bez DPH';
-    vatBtn.setAttribute('aria-checked', String(withVat));
-    refreshArea();
+    function val(k){ return RATE[k] !== undefined ? RATE[k] : FIXED[k]; }
+    document.querySelectorAll('[data-p]').forEach(function(e){ e.textContent = net(val(e.dataset.p)); });
+    document.querySelectorAll('[data-g]').forEach(function(e){ e.textContent = gross(val(e.dataset.g)); });
   }
-  vatBtn.addEventListener('click', function(){ withVat = !withVat; renderPrices(); });
   renderPrices();
 
   // ---------- Season canvas: open water in spring, frost creeping in from the edges in autumn ----------
@@ -1127,7 +1121,7 @@
     document.getElementById('when').textContent = s.when;
     document.getElementById('seasonCtaT').textContent = s.cta;
     document.getElementById('seasonNote').textContent = s.note;
-    var price = document.getElementById('seasonPrice'); price.dataset.p = s.price; price.textContent = money(FIXED[s.price]);
+    document.getElementById('seasonPrice').dataset.p = s.price; document.getElementById('seasonGross').dataset.g = s.price; renderPrices();
     frostTarget = s.frost; if(reduce){ frost = frostTarget; }
     tabs.forEach(function(t, i){
       var on = t.dataset.key === key; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
@@ -1220,8 +1214,8 @@
     var price = RATE.trip + extra*RATE.km;
     document.getElementById('rTown').textContent = place.name;
     document.getElementById('rMeta').textContent = 'cca ' + roundTrip + ' km tam a zpět (odhad)';
-    document.getElementById('rPrice').textContent = money(price);
-    document.getElementById('rNote').textContent = 'výjezd, ' + (withVat ? 'včetně DPH' : 'bez DPH');
+    document.getElementById('rPrice').textContent = net(price);
+    document.getElementById('rNote').textContent = 'výjezd bez DPH, ' + gross(price) + ' s DPH';
     var chip = document.getElementById('rChip');
     chip.textContent = inZone ? 'V paušálu' : '+' + extra + ' km navíc'; chip.classList.toggle('out', !inZone);
   }
