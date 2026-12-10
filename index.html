@@ -123,35 +123,26 @@
     border-radius:24px; padding:clamp(14px,2vw,24px); display:grid; gap:16px; color:var(--ink);
     background:var(--white); border:1px solid var(--line); box-shadow:0 28px 60px -40px rgba(0,0,0,.45); }
   .rig-svg{ display:block; width:100%; height:auto; }
-  .rig-floor{ stroke:var(--line); stroke-width:2; }
-  .rig-shell{ fill:#fff; stroke:#cfcac4; stroke-width:2; }
-  .rig-room{ fill:#f7f4f0; stroke:#cfcac4; stroke-width:2; stroke-dasharray:7 7; }
+  .rig-shell, .rig-box, .rig-screen, .rig-joint{ fill:#fff; stroke:#b4c5cd; stroke-width:2.5; transition:stroke .35s, fill .35s; }
+  .rig-jets circle{ fill:#fff; stroke:#b4c5cd; stroke-width:2; }
+  .rig-room{ fill:#f3f8fa; }
   .rig-room-t{ font:600 17px var(--body); fill:var(--ink-soft); }
-  .rig-box{ fill:#fff; stroke:#bdb8b2; stroke-width:2; }
-  .rig-screen{ fill:#ffffff; stroke:#bdb8b2; stroke-width:2; }
-  .rig-pipe{ fill:none; stroke:#ddd8d2; stroke-width:10; stroke-linecap:round; stroke-linejoin:round; transition:stroke .35s; }
+  .rig-pipe{ fill:none; stroke:#cbd8de; stroke-width:10; stroke-linejoin:round; transition:stroke .35s; }
   .rig-flow{ fill:none; stroke:#fff; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:4 14; opacity:0; transition:opacity .4s; }
   .rig-svg.flow .rig-flow{ opacity:1; animation:rigFlow .9s linear infinite; }
-  .rig-joint{ fill:#fff; stroke:#bdb8b2; stroke-width:2; }
-  .part{ transition:opacity .35s ease, filter .35s ease; }
-  .rig-svg.has-active .part:not(.on){ opacity:.36; }
-  .part.on .rig-box, .part.on .rig-shell, .part.on .rig-joint, .part.on .rig-screen{ stroke:var(--mid); stroke-width:3; }
-  .part.on .rig-pipe{ stroke:#0d0d0d; }
-  .part.on .rig-joint{ animation:jointPulse 1.3s ease-in-out infinite; }
-  .part[data-part="room"].on .rig-room{ stroke:var(--mid); stroke-dasharray:none; }
-  .rig-label{ opacity:0; transition:opacity .3s; }
-  .rig-label.on{ opacity:1; }
-  .rig-label rect{ fill:var(--deep); }
-  .rig-label text{ fill:#fff; font:600 17px var(--body); }
-  .rig-display{ font:700 20px var(--display); fill:var(--deep); }
+  .part.on .rig-box, .part.on .rig-shell, .part.on .rig-joint, .part.on .rig-screen{ stroke:var(--aqua-d); stroke-width:4; }
+  .part.on .rig-box, .part.on .rig-joint{ fill:#e1f4fa; }
+  .part.on .rig-pipe{ stroke:var(--aqua-d); }
+  .part.on .rig-joint{ animation:jointPulse 1.6s ease-in-out infinite; }
+  .rig-display{ font:700 19px var(--display); fill:var(--deep); }
   .rig-display.err{ fill:#c0392b; animation:rigBlink 1.1s ease-in-out infinite; }
-  .rig-impeller{ transform-origin:420px 290px; }
+  .rig-impeller{ transform-origin:390px 262px; }
   .rig-svg.spin .rig-impeller{ animation:rigSpin .7s linear infinite; }
-  .rig-impeller path{ stroke:#8a8680; stroke-width:4; stroke-linecap:round; }
-  .rig-coil{ fill:none; stroke:#bdb8b2; stroke-width:2.5; stroke-linejoin:round; transition:stroke .35s; }
-  .part.on .rig-coil{ stroke:#0d0d0d; }
+  .rig-impeller path{ stroke:#8fa3ad; stroke-width:5; stroke-linecap:round; transition:stroke .35s; }
+  .rig-coil{ fill:none; stroke:#8fa3ad; stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round; transition:stroke .35s; }
+  .part.on .rig-coil, .part.on .rig-impeller path{ stroke:var(--aqua-d); }
   .rig-water{ transition:transform 1s cubic-bezier(.3,.8,.3,1); }
-  .rig-svg.cold .rig-water{ transform:translateY(104px); }
+  .rig-svg.cold .rig-water{ transform:translateY(156px); }
   .rig-wave{ animation:rigWave 3s linear infinite; }
   .rig-steam path{ fill:none; stroke:#bdb8b2; stroke-width:3; stroke-linecap:round; opacity:0; }
   .rig-svg.steam .rig-steam path{ animation:rigSteam 2.4s ease-in-out infinite; }
@@ -161,7 +152,7 @@
   @keyframes rigSpin{ to{ transform:rotate(360deg); } }
   @keyframes rigWave{ to{ transform:translateX(58px); } }
   @keyframes rigBlink{ 50%{ opacity:.25; } }
-  @keyframes jointPulse{ 50%{ stroke-width:6; } }
+  @keyframes jointPulse{ 50%{ stroke-width:7; } }
   @keyframes rigSteam{ 0%{ opacity:0; transform:translateY(10px); } 40%{ opacity:.85; } 100%{ opacity:0; transform:translateY(-18px); } }
   @media (prefers-reduced-motion: reduce){ .rig-svg *, .rig-svg{ animation:none !important; } .rig-svg.steam .rig-steam path{ opacity:.6; } }
   .rig-steps{ list-style:none; margin:0; padding:0; display:grid; gap:10px; }
@@ -1053,42 +1044,36 @@
   if('ResizeObserver' in window){ new ResizeObserver(refitSeason).observe(sCanvas); } else { window.addEventListener('resize', refitSeason); }
 
   // ---------- Technology-room diagram: each step lights up the parts it concerns ----------
+  // One closed loop on a grid: suction at y=262, return at y=150, every unit stands on y=296.
+  // Units are opaque and drawn over the pipes, so pipe ends never show.
   function rigSVG(p){
-    var wave = 'M-14 160' + new Array(13).join(' q14.5 -7 29 0 t29 0') + ' V140 H-14 Z';
-    var pipes = ['M290 300 H 365 V 290 H 392','M448 290 H 475','M529 300 H 545','M560 230 V 92 H 340 V 255 H 290','M599 160 V 92'];
-    var labels = [['tub',160,366,'Vana a trysky'],['pipes',340,72,'Potrubí a spoje'],['control',422,214,'Řídicí jednotka'],['pump',420,338,'Čerpadlo'],['filter',560,172,'Písková filtrace'],['heater',560,338,'Ohřev'],['chem',600,140,'Chemie a ozon']];
-    return '<svg class="rig-svg" viewBox="0 0 640 390" role="img" aria-label="Schéma vířivky a technologické místnosti">' +
-      '<defs><linearGradient id="' + p + 'w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4f6fc"/><stop offset="1" stop-color="#8fd8ef"/></linearGradient>' +
-      '<clipPath id="' + p + 'c"><rect x="44" y="146" width="232" height="182" rx="12"/></clipPath></defs>' +
-      '<line x1="10" y1="342" x2="630" y2="342" class="rig-floor"/>' +
-      '<g class="part" data-part="room"><rect x="360" y="110" width="270" height="232" rx="20" class="rig-room"/><text x="378" y="136" class="rig-room-t">Technologie</text></g>' +
-      '<g class="part" data-part="pipes">' + pipes.map(function(d){ return '<path class="rig-pipe" d="' + d + '"/>'; }).join('') +
-        pipes.map(function(d){ return '<path class="rig-flow" d="' + d + '"/>'; }).join('') +
-        '<circle class="rig-joint" cx="365" cy="300" r="7"/><circle class="rig-joint" cx="340" cy="255" r="7"/><circle class="rig-joint" cx="560" cy="92" r="7"/><circle class="rig-joint" cx="599" cy="92" r="7"/></g>' +
-      '<g class="part" data-part="tub"><rect x="30" y="130" width="260" height="212" rx="22" class="rig-shell"/>' +
-        '<g clip-path="url(#' + p + 'c)"><g class="rig-water"><rect x="44" y="152" width="232" height="200" fill="url(#' + p + 'w)"/><path class="rig-wave" d="' + wave + '" fill="#fff" opacity=".5"/></g></g>' +
-        '<g fill="#fff" stroke="#bdb8b2" stroke-width="1.5"><circle cx="78" cy="300" r="6"/><circle cx="124" cy="300" r="6"/><circle cx="170" cy="300" r="6"/><circle cx="216" cy="300" r="6"/><circle cx="252" cy="300" r="6"/></g>' +
-        '<g class="rig-steam"><path d="M110 120 c-10 -12 10 -20 0 -34"/><path d="M160 120 c-10 -12 10 -20 0 -34"/><path d="M210 120 c-10 -12 10 -20 0 -34"/></g></g>' +
-      '<g class="part" data-part="control"><rect x="380" y="150" width="84" height="44" rx="9" class="rig-screen"/><text class="rig-display" x="422" y="179" text-anchor="middle">38 °C</text></g>' +
-      '<g class="part" data-part="pump"><circle cx="420" cy="290" r="28" class="rig-box"/><g class="rig-impeller"><path d="M420 290 L420 270"/><path d="M420 290 L437 300"/><path d="M420 290 L403 300"/></g></g>' +
-      '<g class="part" data-part="filter"><rect x="475" y="186" width="54" height="134" rx="27" class="rig-box"/><rect x="481" y="256" width="42" height="58" rx="18" fill="#e8d9bd"/></g>' +
-      '<g class="part" data-part="heater"><rect x="545" y="230" width="30" height="90" rx="8" class="rig-box"/><path class="rig-coil" d="M552 242 l16 8 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l16 8 l-16 8"/></g>' +
-      '<g class="part" data-part="chem"><rect x="585" y="160" width="28" height="48" rx="8" class="rig-box"/><rect x="592" y="152" width="14" height="10" rx="3" class="rig-box"/></g>' +
-      labels.map(function(l){
-        var w = Math.round(l[3].length * 9.4 + 28), x = Math.max(8 + w/2, Math.min(632 - w/2, l[1]));
-        return '<g class="rig-label" data-for="' + l[0] + '"><rect x="' + (x - w/2) + '" y="' + (l[2] - 16) + '" width="' + w + '" height="32" rx="16"/><text x="' + x + '" y="' + (l[2] + 6) + '" text-anchor="middle">' + l[3] + '</text></g>';
-      }).join('') +
+    var wave = 'M-58 124' + new Array(8).join(' q14.5 -7 29 0 t29 0') + ' V420 H-58 Z';
+    var pipes = ['M262 262 H551','M551 240 V150 H262','M598 250 V164 Q598 150 584 150 H551'];
+    function draw(cls){ return pipes.map(function(d){ return '<path class="' + cls + '" d="' + d + '"/>'; }).join(''); }
+    return '<svg class="rig-svg" viewBox="0 24 640 296" role="img" aria-label="Schéma vířivky a technologické místnosti">' +
+      '<defs><linearGradient id="' + p + 'w" gradientUnits="userSpaceOnUse" x1="0" y1="116" x2="0" y2="300"><stop offset="0" stop-color="#c4eaf6"/><stop offset="1" stop-color="#8fd8ef"/></linearGradient>' +
+      '<clipPath id="' + p + 'c"><rect x="20" y="100" width="240" height="200" rx="13"/></clipPath></defs>' +
+      '<rect x="330" y="44" width="300" height="266" rx="22" class="rig-room"/><text x="352" y="88" class="rig-room-t">Technologie</text>' +
+      '<g class="part" data-part="pipes">' + draw('rig-pipe') + draw('rig-flow') + '</g>' +
+      '<g class="part" data-part="joints"><circle class="rig-joint" cx="300" cy="150" r="9"/><circle class="rig-joint" cx="300" cy="262" r="9"/><circle class="rig-joint" cx="551" cy="150" r="9"/></g>' +
+      '<g class="part" data-part="tub"><rect x="10" y="90" width="260" height="220" rx="22" class="rig-shell"/>' +
+        '<g clip-path="url(#' + p + 'c)"><g class="rig-water"><path class="rig-wave" d="' + wave + '" fill="url(#' + p + 'w)"/></g></g>' +
+        '<g class="rig-jets"><circle cx="52" cy="262" r="6"/><circle cx="96" cy="262" r="6"/><circle cx="140" cy="262" r="6"/><circle cx="184" cy="262" r="6"/><circle cx="228" cy="262" r="6"/></g>' +
+        '<g class="rig-steam"><path d="M96 80 c-10 -12 10 -20 0 -34"/><path d="M140 80 c-10 -12 10 -20 0 -34"/><path d="M184 80 c-10 -12 10 -20 0 -34"/></g></g>' +
+      '<g class="part" data-part="control"><rect x="522" y="60" width="90" height="44" rx="12" class="rig-screen"/><text class="rig-display" x="567" y="89" text-anchor="middle">38 °C</text></g>' +
+      '<g class="part" data-part="pump"><circle cx="390" cy="262" r="34" class="rig-box"/><g class="rig-impeller"><path d="M390 262 V241"/><path d="M390 262 L408.2 272.5"/><path d="M390 262 L371.8 272.5"/></g></g>' +
+      '<g class="part" data-part="filter"><rect x="450" y="176" width="54" height="120" rx="27" class="rig-box"/><path d="M457 232 H497 V269 a20 20 0 0 1 -40 0 Z" fill="#ecdfc6"/></g>' +
+      '<g class="part" data-part="heater"><rect x="534" y="206" width="34" height="90" rx="10" class="rig-box"/><path class="rig-coil" d="M543 219 l16 8 l-16 8 l16 8 l-16 8 l16 8 l-16 8 l16 8 l-16 8"/></g>' +
+      '<g class="part" data-part="chem"><rect x="590" y="222" width="16" height="14" rx="3" class="rig-box"/><rect x="583" y="234" width="30" height="62" rx="9" class="rig-box"/></g>' +
       '</svg>';
   }
   function Rig(host, stepsEl){
     host.innerHTML = rigSVG('r' + Math.random().toString(36).slice(2, 8));
-    var svg = host.firstElementChild, parts = svg.querySelectorAll('.part'), labels = svg.querySelectorAll('.rig-label'), disp = svg.querySelector('.rig-display');
+    var svg = host.firstElementChild, parts = svg.querySelectorAll('.part'), disp = svg.querySelector('.rig-display');
     var steps = [];
     function set(i){
       var s = steps[i];
       parts.forEach(function(g){ g.classList.toggle('on', s.parts.indexOf(g.dataset.part) > -1); });
-      labels.forEach(function(l){ l.classList.toggle('on', s.labels !== false && s.parts.indexOf(l.dataset.for) > -1); });
-      svg.classList.add('has-active');
       svg.classList.toggle('flow', !!s.flow); svg.classList.toggle('steam', !!s.steam);
       svg.classList.toggle('spin', !!s.flow && s.parts.indexOf('pump') > -1);
       disp.textContent = s.disp || ''; disp.classList.toggle('err', !!s.err);
@@ -1112,11 +1097,11 @@
       { t:'Vysušíme potrubí', parts:['pipes'], disp:'VYP' },
       { t:'Ochráníme čerpadla', parts:['pump'], disp:'VYP' },
       { t:'Ošetříme filtraci', parts:['filter'], disp:'VYP' },
-      { t:'Zkontrolujeme těsnost', parts:['pipes'], disp:'VYP' } ] },
+      { t:'Zkontrolujeme těsnost', parts:['joints'], disp:'VYP' } ] },
     jaro: { when:'Ideálně březen až květen', cta:'Objednat odzimování', spa:'spaOff', pool:'poolOff', poolNote:'', frost:0, items:[
       { t:'Napustíme a odvzdušníme', parts:['tub','pipes'], flow:true, disp:'ZAP' },
       { t:'Spustíme čerpadla a ohřev', parts:['pump','heater'], flow:true, steam:true, disp:'38 °C' },
-      { t:'Zkontrolujeme těsnost', parts:['pipes'], flow:true, disp:'38 °C' },
+      { t:'Zkontrolujeme těsnost', parts:['joints'], flow:true, disp:'38 °C' },
       { t:'Nastavíme chemii', parts:['chem'], flow:true, disp:'pH 7,2' } ] }
   };
   var seg = document.getElementById('seg'), tabs = seg.querySelectorAll('[role=tab]'), panel = document.getElementById('season-panel');
