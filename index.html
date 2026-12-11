@@ -648,7 +648,7 @@
         <div class="rv">
           <h3>Zazimování a odzimování</h3>
           <ul class="rates num">
-            <li><span>Zazimování bazénu<small>+ doprava</small></span><span class="amt"><b data-p="pool">4&nbsp;500&nbsp;Kč</b> bez DPH<small><span data-g="pool">5&nbsp;445&nbsp;Kč</span> s DPH</small></span></li>
+            <li><span>Zazimování bazénu</span><span class="amt"><b data-p="pool">4&nbsp;500&nbsp;Kč</b> bez DPH<small><span data-g="pool">5&nbsp;445&nbsp;Kč</span> s DPH</small></span></li>
             <li><span>Odzimování bazénu</span><span class="amt"><b data-p="poolOff">4&nbsp;500&nbsp;Kč</b> bez DPH<small><span data-g="poolOff">5&nbsp;445&nbsp;Kč</span> s DPH</small></span></li>
             <li><span>Zazimování vířivky<small>vč. chemie</small></span><span class="amt"><b data-p="spa">4&nbsp;000&nbsp;Kč</b> bez DPH<small><span data-g="spa">4&nbsp;840&nbsp;Kč</span> s DPH</small></span></li>
             <li><span>Odzimování vířivky<small>vč. chemie</small></span><span class="amt"><b data-p="spaOff">4&nbsp;000&nbsp;Kč</b> bez DPH<small><span data-g="spaOff">4&nbsp;840&nbsp;Kč</span> s DPH</small></span></li>
@@ -676,7 +676,7 @@
           </div>
           <ul class="rates num season-price">
             <li><span>Vířivka<small>vč. chemie</small></span><span class="amt"><b id="spaNet" data-p="spa">4&nbsp;000&nbsp;Kč</b> bez DPH<small><span id="spaGross" data-g="spa">4&nbsp;840&nbsp;Kč</span> s DPH</small></span></li>
-            <li><span>Bazén<small id="poolNote">+ doprava</small></span><span class="amt"><b id="poolNet" data-p="pool">4&nbsp;500&nbsp;Kč</b> bez DPH<small><span id="poolGross" data-g="pool">5&nbsp;445&nbsp;Kč</span> s DPH</small></span></li>
+            <li><span>Bazén<small id="poolNote"></small></span><span class="amt"><b id="poolNet" data-p="pool">4&nbsp;500&nbsp;Kč</b> bez DPH<small><span id="poolGross" data-g="pool">5&nbsp;445&nbsp;Kč</span> s DPH</small></span></li>
           </ul>
           <p class="when" id="when">Ideálně září až listopad</p>
           <a class="pill pill-black" href="#kontakt" id="seasonCta" data-service="Zazimování nebo odzimování"><span id="seasonCtaT">Objednat zazimování</span></a>
@@ -1093,7 +1093,7 @@
 
   // ---------- Season tabs: matching steps in the diagram ----------
   var season = {
-    podzim: { when:'Ideálně září až listopad', cta:'Objednat zazimování', spa:'spa', pool:'pool', poolNote:'+ doprava', frost:1, items:[
+    podzim: { when:'Ideálně září až listopad', cta:'Objednat zazimování', spa:'spa', pool:'pool', poolNote:'', frost:1, items:[
       { t:'Vysušíme potrubí', parts:['pipes'], disp:'VYP' },
       { t:'Ochráníme čerpadla', parts:['pump'], disp:'VYP' },
       { t:'Ošetříme filtraci', parts:['filter'], disp:'VYP' },
