@@ -29,7 +29,7 @@ jobs:
           persist-credentials: false
 
       - name: Check PHP syntax
-        run: php -l poptavka-filtr.php
+        run: php -l poptavka-filtr.php && php -l poptavka.php
 
       - name: Check that the FTP server is reachable
         env:
@@ -55,7 +55,7 @@ jobs:
             --ssl-reqd --fail-early --ftp-create-dirs --connect-timeout 30 \
             -T "img/{$images}" "$url/img/" \
             -T "fonts/{manrope-latin.woff2,manrope-latin-ext.woff2,LICENSE.txt}" "$url/fonts/" \
-            -T "{poptavka-filtr.php,filtr.html,obce.js,ochrana-osobnich-udaju.html}" "$url/" \
+            -T "{poptavka-filtr.php,poptavka.php,filtr.html,obce.js,ochrana-osobnich-udaju.html}" "$url/" \
             -T index.html "$url/index.html"
 
       - name: Check the live site
@@ -68,3 +68,5 @@ jobs:
           # A plain visit must be refused with 405: proves the script runs, without sending an e-mail.
           [ "$(curl -s -o /dev/null -w '%{http_code}' -m 30 "$site/poptavka-filtr.php")" = 405 ]
           echo "poptavka-filtr.php runs"
+          [ "$(curl -s -o /dev/null -w '%{http_code}' -m 30 "$site/poptavka.php")" = 405 ]
+          echo "poptavka.php runs"

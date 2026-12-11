@@ -277,7 +277,9 @@
   .consent{ display:flex; gap:12px; align-items:flex-start; color:var(--mute-d); }
   .consent input{ margin-top:4px; width:18px; height:18px; flex:none; accent-color:var(--aqua); }
   .hint{ color:var(--mute-d); font-size:.95rem; }
+  .hp{ position:absolute; left:-9999px; }
   .done{ padding:14px 16px; border-radius:14px; border:1px solid var(--aqua); font-weight:600; }
+  .done.bad{ border-color:#b3261e; }
 
 
   /* Reveal on scroll */
@@ -837,7 +839,7 @@
             <div class="line"><small>Adresa</small><span>U Rybníčku 233, 252 64 Velké Přílepy</span></div>
           </div>
         </div>
-        <form class="form rv" id="form" novalidate>
+        <form class="form rv" id="form" action="poptavka.php" method="post" novalidate>
           <h3>Nezávazná poptávka</h3>
           <div class="row2">
             <div class="field">
@@ -867,6 +869,7 @@
             <textarea id="f-msg" name="message" rows="4" autocomplete="off" placeholder="Vířivka nehřeje a displej ukazuje chybu…"></textarea>
           </div>
           <label class="consent"><input id="f-consent" name="consent" type="checkbox" required><span>Souhlasím se zpracováním údajů z formuláře pro vyřízení poptávky. <a href="ochrana-osobnich-udaju.html">Zásady ochrany osobních údajů</a></span></label>
+          <div class="hp" aria-hidden="true"><label>Nevyplňujte<input name="web" tabindex="-1" autocomplete="off"></label></div>
           <div><button class="pill pill-white" type="submit" id="send">Odeslat poptávku</button></div>
           <div class="done" id="done" role="status" hidden></div>
         </form>
@@ -1408,22 +1411,26 @@
     });
   });
 
-  // ---------- Form: validates inline, then opens the visitor's mail app with the enquiry filled in ----------
-  // No server endpoint yet, so the enquiry goes out by e-mail.
+  // ---------- Form: validates inline, then sends the enquiry to poptavka.php, which e-mails it ----------
   var form = document.getElementById('form'), phone = document.getElementById('f-phone'), perr = document.getElementById('phone-err');
-  var consent = document.getElementById('f-consent'), done = document.getElementById('done');
+  var consent = document.getElementById('f-consent'), done = document.getElementById('done'), sendBtn = document.getElementById('send');
   function checkPhone(){ var okp = phone.value.replace(/\D/g,'').length >= 9; phone.setAttribute('aria-invalid', String(!okp)); perr.hidden = okp; return okp; }
+  function say(t, bad){ done.hidden = false; done.textContent = t; done.classList.toggle('bad', !!bad); }
   phone.addEventListener('blur', function(){ if(phone.value) checkPhone(); });
   phone.addEventListener('input', function(){ if(phone.getAttribute('aria-invalid') === 'true') checkPhone(); });
-  form.addEventListener('submit', function(e){
+  form.addEventListener('submit', async function(e){
     e.preventDefault();
+    if(sendBtn.disabled) return;
     if(!checkPhone()){ phone.focus(); return; }
-    if(!consent.checked){ consent.focus(); done.hidden = false; done.textContent = 'Potvrďte prosím souhlas se zpracováním údajů.'; return; }
-    var f = new FormData(form);
-    var body = 'Jméno: ' + (f.get('name') || '-') + '\nTelefon: ' + f.get('tel') + '\nCo potřebujete: ' + f.get('service') + '\n\nPopis:\n' + (f.get('message') || '-');
-    location.href = 'mailto:info@spaaquarelax.cz?subject=' + encodeURIComponent('Poptávka: ' + f.get('service')) + '&body=' + encodeURIComponent(body);
-    done.hidden = false;
-    done.textContent = 'Otevřeli jsme e-mail s vaší poptávkou. Pokud se nic neotevřelo, zavolejte na 777 267 377.';
+    if(!consent.checked){ consent.focus(); say('Potvrďte prosím souhlas se zpracováním údajů.', true); return; }
+    sendBtn.disabled = true; say('Odesíláme…');
+    try{
+      var res = await fetch(form.action, { method:'POST', body:new FormData(form), headers:{ Accept:'application/json' } });
+      var out = await res.json();
+      if(out.ok) form.reset();
+      say(out.message, !out.ok);
+    }catch(err){ say('Poptávku se nepodařilo odeslat. Zavolejte prosím na 777 267 377.', true); }
+    sendBtn.disabled = false;
   });
 })();
 
